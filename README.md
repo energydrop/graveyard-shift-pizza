@@ -6,16 +6,17 @@ A third-person 3D horror pizza shop game that runs in the browser. You play Jess
 
 Open `index.html` in a browser. No build step or server is needed. It is designed for computers and tablets, and also runs on phones.
 
-- **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks round and scrolling zooms, or click where Jessica should go. On a touch screen the left side steers, the right side looks, two fingers zoom and a tap walks there.
+- **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks around and scrolling zooms. On a touch screen the left thumb walks, the right thumb looks and two fingers zoom.
 - **Before work:** get Jessica ready in her apartment, then walk her downstairs to the car.
 - **Start of shift:** clock in on the machine in the kitchen. The code is 1 1 1 1.
 - **Take the order:** choose what Jessica says, listen to the order, then answer Yes! or What? You can ask What? twice.
-- **Make the pizza:** pick a pan and hold the button down on the dough until it says ENOUGH. Bake it, cut it if they asked, and box it. An order can have up to two pizzas.
-- **Pour the drinks:** take a cup, set it under the spout, hold the button, put the lid on and place it in the carrier. An order can have up to four.
+- **Make the pizza:** pick a pan and hold down on the dough until it says ENOUGH. Drag the pizza to the oven, then to the cutting board, then into the box, and pull the lid down. It is cut into eight by itself. If the customer wants a different number, roll the cutter across it. For well done, turn the oven dial to bake it again. For raw, drag it past the oven into the box. An order can have up to two pizzas.
+- **Pour the drinks:** drag a cup under a spout, hold PUSH, drag a lid onto it, then drag the cup into the carrier. An order can have up to four.
 - **Serve:** look for the exclamation point. Walk the order over to customers at a table. Click or tap customers waiting at the counter.
 - **Answer the phone** when it rings.
+- **Read the news:** click or tap the TV in the dining room.
 - **Close up:** wipe, sweep, mop, take out the trash and restock before you clock out.
-- **After work:** drive home, eat, brush her teeth, and click the bed to sleep.
+- **After work:** drive home, eat, brush her teeth, then walk to the bed and click it to sleep.
 
 Tips fill the jar on the counter. Money earned each night pays for upgrades. The story runs ten chapters of five nights each.
 
