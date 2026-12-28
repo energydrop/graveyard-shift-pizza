@@ -36,6 +36,22 @@ h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .screen{display:none;flex-direction:column;gap:10px}
 .screen.on{display:flex}
 #msg{color:var(--dim);min-height:1.5em;font-size:14px}
+#cine{position:fixed;inset:0;z-index:80;display:none;background:#040303;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px}
+#cine.on{display:flex;animation:shotin .5s both}
+#cineArt{width:min(94vw,860px,calc(62vh*16/9));aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #3d2c26;background:#0c0807}
+#cineArt svg{display:block;width:100%;height:100%}
+#cine.photo #cineArt{filter:sepia(.92) contrast(1.2) brightness(.92);animation:cineIn 10s both}
+#cine.photo #cineArt::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 53px,rgba(255,255,255,.07) 53px 54px),radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.8));animation:cineFl .13s steps(2) infinite}
+#cine.note #cineArt{background:#e6dfc8;display:flex;align-items:center;justify-content:center;transform:rotate(-1.3deg);box-shadow:0 10px 40px #000;border-color:#8a8474}
+#cine.call #cineArt{display:flex;align-items:center;justify-content:center;background:#060608}
+.fn{padding:6%;color:#1a1210;text-align:left;font-size:clamp(15px,2.6vw,25px);line-height:1.5}.fn small{display:block;color:#7a2a1c;font-size:.6em;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8em}
+.pc{color:var(--bone);text-align:center;font-size:clamp(14px,2vw,19px)}.pc svg{width:120px!important;height:120px!important;margin:0 auto 10px;animation:shake .25s infinite}
+#cineT{max-width:min(94vw,860px);min-height:5.2em;margin:0;color:var(--bone);font-size:clamp(14px,2vw,18px);text-align:center;line-height:1.5}
+#cine.call #cineT{color:#ff6a5a}
+@keyframes cineIn{0%{opacity:0;transform:scale(1.14)}10%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes cineFl{50%{opacity:.8}}
+#ring{display:none;margin:8px 0}#ring.on{display:block}#bPhone{background:#3a0d0a;border:1px solid var(--blood,#a3261b);color:#fff;padding:11px 16px;min-height:44px;font:inherit;cursor:pointer;animation:ringp .5s steps(2) infinite}
+@keyframes ringp{50%{background:#a3261b}}
 #scut{position:fixed;inset:0;z-index:70;display:none}
 body.scut #scut{display:block}
 #scut i{position:absolute;left:0;right:0;height:13vh;background:#000;animation:scutB .35s both}
@@ -50,7 +66,7 @@ body.scut #scut{display:block}
 <div class="hud">
   <div class="sign">GRAVEYARD SHIFT PIZZA</div>
   <span>Ch <b id="hCh">1</b>, night <b id="hNight">1</b>/5</span>
-  <span><b id="hClock">12:00 AM</b></span>
+  <span><b id="hClock">11:00 PM</b></span>
   <span>Till <b id="hMoney">$0</b></span>
   <span class="dread">Dread <i><u id="hFear"></u></i></span>
   <span id="hNV"></span>
@@ -133,6 +149,7 @@ body.scut #scut{display:block}
   </div>
   <div class="bubble" id="bubble">…</div>
   <div class="ans" id="talk"><button id="bTalk">Reply</button></div>
+  <div id="ring"><button id="bPhone">The phone is ringing. Answer it</button></div>
   <div id="todo"></div>
   <div class="ans" id="ans"><button id="bYes">Yes!</button><button id="bWhat">What?</button></div>
 </div>
@@ -221,6 +238,7 @@ body.scut #scut{display:block}
   <div id="knock"><span>Knocking at the back door. A voice says: "Delivery."</span><button id="bDoor">Open the back door</button></div>
 </div>
 <div id="msg"></div>
+<div id="cine"><div id="cineArt"></div><p id="cineT"></p></div>
 <div id="scut"><i></i><i></i><p id="scutT"></p></div>
 </div>
 
@@ -537,7 +555,7 @@ body.ch2 .tubs .c2,body.ch4 .tubs .c4,body.ch6 .tubs .c6,body.ch8 .tubs .c8{disp
 <div class="ov on" id="ovTitle"><div class="card">
   <h1 class="vh">Graveyard shift pizza</h1>
   <div id="titleArt" class="tart" role="img" aria-label="Graveyard Pizza at night: an old brick shop between two closed-down businesses, with a flickering lamp post, a parking lot of worn-out cars and a dumpster under a bright moon"></div>
-  <p class="tag">Open midnight to six. Help wanted.</p>
+  <p class="tag">Open eleven to seven. Help wanted.</p>
   <div class="tbtns">
     <button class="big" id="bStart">Continue</button>
     <button class="big" id="bNew">New game</button>
@@ -553,6 +571,8 @@ body.ch2 .tubs .c2,body.ch4 .tubs .c4,body.ch6 .tubs .c6,body.ch8 .tubs .c8{disp
     <li><b>Bake.</b> Grab the peel handle and drag the pizza into the oven. "Well done" means press Bake longer for a second bake.</li>
     <li><b>Cut.</b> If they do not say, the pizza comes out cut into <em>8</em>. If they ask for a number of slices, or no cutting, it comes out whole: drag it to the cutting board, grab the pizza cutter, rotate it and let go for each cut.</li>
     <li><b>Box and deliver.</b> Drag the pizza to the box, then drag the box to the customer, at the counter or at their table. A perfect pizza earns a tip in the jar on the counter, which fills up over the night. Mistakes are refunded out of the till.</li>
+    <li><b>The phone.</b> The telephone on the counter rings now and then while a customer is at the counter. You have a few seconds to answer. Sometimes it is the day manager, who notices if you let it ring. Sometimes it is not.</li>
+    <li><b>Three o'clock.</b> From chapter 3 the shop changes at 3:00 AM: the walls sweat, and customers nobody can see leave handprints and footprints. Ghosts sometimes show Jessica an old photograph, and she sometimes finds a note in the kitchen. None of these can be skipped.</li>
     <li><b>Walk around.</b> Out front you can move Jessica with the arrow keys or W A S D, by tapping the floor where she should go, or by dragging on the scene to steer her. Everything else works by tapping and dragging, on a computer, tablet or phone. Customers wander the dining room too, but never come behind the counter.</li>
     <li><b>Close up.</b> The shop cannot close until the duties are done. Jessica walks to the supply corner for the spray bottle and rag. While she cleans you see the whole dining room from above. Walk up to a dirty table and you see it through her eyes: tap it three times to spray it, then drag the rag over it. Swap for the broom and sweep each patch of crumbs back and forth into the dustpan, swap for the mop and mop each spill back and forth until it is gone, then take the trash bags, pick up the trash and carry it through the kitchen door. In the kitchen, walk into the freezer, take the boxes the to-do list asks for off the shelf and carry each one to the prep table. New toppings appear in the freezer when they are unlocked. On delivery nights a truck is at the back door: carry its four boxes into the freezer. The tall man watches from the corner, Jessica's dread climbs while he can see her, and with shaking hands she may drop a box and have to pick it up again. Then take the bags out the back door to the dumpster. Some nights the delivery man is standing in the alley. Stay out of the red light he sweeps around, hide behind the crates, drop the bags, and get back to the door to lock it. If he sees Jessica, she wakes up at home and the night starts over.</li>
   </ol>
@@ -568,7 +588,6 @@ body.ch2 .tubs .c2,body.ch4 .tubs .c4,body.ch6 .tubs .c6,body.ch8 .tubs .c8{disp
     <tr><td>Each mistake (three, or raw dough, refunds it all)</td><td>40% refund</td></tr>
     <tr><td>Automatic tub, per ingredient</td><td>$350</td></tr>
     <tr><td>Jukebox / late licence</td><td>$600 / $800</td></tr>
-    <tr><td>Night-vision glasses, chapter 3, 10 minutes</td><td>$150 a pair</td></tr>
   </table>
   <h2>Happiness and dread</h2>
   <p>Each customer's happiness bar drains while they wait. Ordinary customers and ghosts leave without paying when it runs out. When something strange is in the shop the lights flicker and its happiness drains faster. If that reaches zero, the night is over and you start it again.</p>
@@ -591,14 +610,14 @@ body.ch2 .tubs .c2,body.ch4 .tubs .c4,body.ch6 .tubs .c6,body.ch8 .tubs .c8{disp
 </div></div>
 
 <div class="ov" id="ovFaint"><div class="card">
-  <h1>JESSICA FAINTS</h1><div id="fClock">12:00 AM</div><p id="fNote"></p>
+  <h1>JESSICA FAINTS</h1><div id="fClock">11:00 PM</div><p id="fNote"></p>
 </div></div>
 
 <div class="ov" id="ovApt"><div class="card">
   <div class="apt" id="aptArt"></div>
   <h2>He saw her</h2>
   <p>A hand closed on Jessica's shoulder. It was very cold. Then the alley, the door and the light were gone.</p>
-  <p>She wakes up in her own bed, in her apartment, still wearing her apron. The alarm clock says 11:41 PM. Her shift starts in nineteen minutes. It is the same night.</p>
+  <p>She wakes up in her own bed, in her apartment, still wearing her apron. The alarm clock says 10:41 PM. Her shift starts in nineteen minutes. It is the same night.</p>
   <button class="big" id="bApt">Get up and go back to work</button>
 </div></div>
 
@@ -606,7 +625,6 @@ body.ch2 .tubs .c2,body.ch4 .tubs .c4,body.ch6 .tubs .c6,body.ch8 .tubs .c8{disp
   <div id="proArt"></div>
   <div class="pbarx"><u id="proBar"></u></div>
   <p id="proT"></p>
-  <div class="prow"><button id="bProS">Skip</button></div>
 </div></div>
 
 <div class="ov" id="ovNote"><div class="card">
@@ -618,7 +636,7 @@ body.ch2 .tubs .c2,body.ch4 .tubs .c4,body.ch6 .tubs .c6,body.ch8 .tubs .c8{disp
 <div class="ov" id="cut"><div class="cutw"><div id="cutArt"></div><div class="cap">Closing time.</div></div></div>
 
 <div class="ov" id="ovEnd"><div class="card">
-  <h2 id="endH">6:00 AM</h2><p id="endP"></p>
+  <h2 id="endH">7:00 AM</h2><p id="endP"></p>
   <div id="story" class="found"></div>
   <button id="bChore"></button>
   <div id="shop"></div>
@@ -691,15 +709,16 @@ const RULES=[
  [2,1,'The one who <em>smiles too wide</em> lies about cheese. Make what it orders, but leave the cheese off. All of it.'],
  [2,2,'The <em>dripping one</em> cannot stand heat, whatever it tells you. Build what it orders, then box it raw. Do not put it in the oven.'],
  [2,3,'The one with <em>too many eyes</em>: count them. It wants exactly that many slices.'],
- [3,1,'Most of my regulars <em>cannot be seen</em>. They are polite and they pay. With the <em>glasses</em> on you can see their footprints and read what their hands point to on the menu. Without them, the bell rings, nobody is there, and you are guessing.'],
- [3,2,'I keep one pair of glasses a night under the register: <em>$150</em> from the till, good for <em>ten minutes</em>. Through them the strange ones look the way they did when they were alive. The rules still apply to what they are now. The glasses will tell you which is which.'],
+ [3,1,'Most of my regulars <em>cannot be seen</em>. They are polite and they pay. They come after <em>3:00 AM</em>, when you can see their footprints on the floor and read what their hands point to on the menu.'],
+ [3,2,'After <em>3:00 AM</em> the walls sweat and the floor remembers who has walked on it. That is not a fault in the building. Keep working.'],
  [3,3,'The green on the walls has always been there. Do not touch it.'],
 ,
  [4,1,'New this week: a <em>bacon</em> tub is on the prep table. It is in the freezer too, for when you stock up at closing.'],
  [4,3,'On <em>delivery nights</em> a truck backs up to the kitchen door at closing. Carry its boxes into the freezer. If something is watching from the corner, do not hurry: shaking hands drop boxes.'],
  [6,1,'New this week: <em>jalapeños</em>.'],
  [8,1,'New this week: <em>anchovies</em>. He brings them himself.'],
- [2,1,'When someone orders <em>all meat</em>, they mean every meat on the prep table. Once we carry fish, that includes the fish, unless they say otherwise. If you are not sure, ask <em>What?</em> and they will list it.']];
+ [2,1,'When someone orders <em>all meat</em>, they mean every meat on the prep table. Once we carry fish, that includes the fish, unless they say otherwise. If you are not sure, ask <em>What?</em> and they will list it.'],
+ [1,2,'The <em>telephone</em> on the counter: when it rings, answer it. It might be me. If it is not me, hang up, and do not think about what it said.']];
 const CHEND={3:'Three weeks.<br><br>A note on the register: <i>"You can see them now. Good. Bacon is on the menu from Monday. Keep the freezer stocked. The driver does not like to wait."</i>',
  4:'Four weeks. Jessica is not sleeping well. When she does sleep, she dreams about making pizza.<br><br><i>"More of the old regulars are coming back. They have heard you are here again."</i> She reads the last word twice.',
  5:'Five weeks. The nights are starting to feel like one night.<br><br><i>"Jalapeños from Monday. You asked for them, though you will not remember asking."</i>',
@@ -719,7 +738,7 @@ const STORY={4:["The new bacon boxes in the freezer are dated next month. So are
  "Jessica tries to remember her apartment. She can picture the door. She cannot picture what is behind it.",
  "The ghost at table three said \"see you tomorrow\" and then, quietly, \"see you yesterday.\""],
 6:["The jalapeño tub has a note under it in her handwriting: \"You like these. You forget that you like these.\"",
- "She walks home at sunrise. She arrives at the shop at midnight. She cannot find the part in between.",
+ "She walks home at sunrise. She arrives at the shop at eleven. She cannot find the part in between.",
  "On the back of the rule book, in pencil, is a list of every night hire. Every name is Jessica. The handwriting gets shakier going down.",
  "The news channel gave tonight's weather. It is the same forecast it has read every night she has worked here.",
  "The day manager's time card finally has a name on it. It is smudged, but it starts with a J."],
@@ -729,17 +748,17 @@ const STORY={4:["The new bacon boxes in the freezer are dated next month. So are
  "The tally marks in the freezer have grown. Some are fresh. The nail that made them is in her apron pocket.",
  "The faceless one waited at the counter after it was served. Jessica understood it anyway: \"You always ask what we are. You never ask what you are.\""],
 8:["The anchovy tins came with an invoice addressed to the owner. The surname has been scratched off so hard the paper tore. The first initial is J.",
- "She tries not going in. She stays in bed past midnight. At 12:01 she is standing behind the counter with flour on her hands.",
+ "She tries not going in. She stays in bed past eleven. At 11:01 she is standing behind the counter with flour on her hands.",
  "The banner in the opening-day photo no longer says 1931. It does not say any year. The girl in the red cap is looking at the camera now.",
  "Under the mat where the key was kept there is a second key, worn smooth. Under that, a third.",
  "A regular told her, kindly, \"You tell me your name every night, dear. I never have the heart to say I know.\""],
 9:["The dread does not go away at closing any more. It rides home with her and is waiting when she gets back.",
- "She can see the invisible ones without the glasses now. Some of them are wearing red caps.",
+ "She can see the invisible ones before three o'clock now. Some of them are wearing red caps.",
  "The flyer from the lamppost is pinned inside her locker. The tape is fresh. She does not remember bringing it in.",
  "The tall man was in the corner again. This time he raised one long hand. It was not a threat. It was the way you wave to someone you work with.",
  "Tomorrow starts the tenth week. Jessica catches herself thinking: the tenth week again."],
 10:["Every customer tonight said goodbye instead of good night.",
- "The clock above the door is running backwards, slowly, towards midnight.",
+ "The clock above the door is running backwards, slowly, towards eleven.",
  "The rule book has one page left. It is blank except for one word: Wake.",
  "At closing the ghosts stood up from their tables all together, the way people stand when someone is leaving.",
  "The shop is clean, the freezer is stocked, the door is locked. There is nothing left to do but go home."],
@@ -754,11 +773,11 @@ const STORY={4:["The new bacon boxes in the freezer are dated next month. So are
  "At the back of the walk-in freezer is a door she had never noticed. It opens onto this same kitchen as it was in 1931: soot on the bricks, one oven lit. An apron hangs on a hook. It is still warm.",
  "A customer leaves an old photograph instead of a tip. It shows the strange ones, the tall one, the faceless one, the smiling one, all younger, all wearing night-shift aprons. On the back: \"We followed the rules too. Just not well enough.\"",
  "Tonight's note from the day manager has a second page. \"I cannot leave the ovens, Jessica. I have not left them since the fire. But the shop needs someone at the door in daylight. I have one week left on my shift. Then it is someone else's turn to write the notes.\"",
- "The note has a third page tonight. \"You have met the ones who can be seen, Jessica. Most of my regulars cannot. Stay one more week. Someone is bringing you a pair of glasses. Do not ask him where he got them.\""],
+ "The note has a third page tonight. \"You have met the ones who can be seen, Jessica. Most of my regulars cannot. Stay one more week. Someone is coming to tell you about three o'clock. Listen to him.\""],
 3:[
- "Through the glasses, the 1931 photograph behind the register is different. The doorway is crowded. Dozens of people stand behind the man in the apron, and every one of them is looking at the camera. Without the glasses, he stands alone.",
- "With the glasses on, Jessica can read what is scratched into the brick by the back door, under the green: a tally. Thousands of marks, one for every night. The newest one is still wet.",
- "The green trails across the floor all lead to one place, the big oven. Through the glasses she can see handprints on the inside of the oven door. They are the size of a grown man's. They are pushing outward.",
+ "After three o'clock, the 1931 photograph behind the register is different. The doorway is crowded. Dozens of people stand behind the man in the apron, and every one of them is looking at the camera. Before three, he stands alone.",
+ "After three, Jessica can read what is scratched into the brick by the back door, under the green: a tally. Thousands of marks, one for every night. The newest one is still wet.",
+ "The green trails across the floor all lead to one place, the big oven. After three she can see handprints on the inside of the oven door. They are the size of a grown man's. They are pushing outward.",
  "A ghost leaves a folded paper under his plate. An obituary, 1931: the shop's founder, lost in the kitchen fire. \"He is survived by his restaurant.\" On the back, in the day manager's handwriting: \"I never left the kitchen, Jessica. I am the kitchen.\"",
  "Jessica looks at her reflection in the dark oven door. It is wearing an apron older than hers. It does not turn when she does."]};
 function foundHTML(){ const a=[]; for(let ch=1;ch<=S.chapter;ch++) STORY[ch].forEach((t,i)=>{ if(ch<S.chapter||i<S.night-1) a.push(t) });
@@ -779,8 +798,8 @@ function perfText(L){ if(L.faint) return FAINTPS; const tot=L.p+L.w+L.k, f=a=>pi
   return tot&&L.p/tot>=.75&&!L.k?f(GOOD):!tot||L.p/tot<.45||L.k>=2?f(BAD):f(MID) }
 function showNote(n,then){ S.noteThen=then||null; const L=S.last; let h='<p>Jessica,</p>';
   if(!L) h+='<p>Welcome to the night shift. I am sorry I cannot be there to show you around. I am never there at night.</p><p>The rule book is under the register. Read it before the first customer, and again whenever I add a page.</p>';
-  else{ h+='<p>'+perfText(L)+'</p>'; if(L.task) h+='<p>'+(L.chore?'Thank you for remembering to '+L.task+'.':'You did not '+L.task+' before you left. I did it myself. I should not have to.')+'</p>' }
-  if(S.chapter===3&&S.night===1&&!S.nvUnlocked) h+='<p>A man is coming in tonight who can see what you cannot. He will be frightened. Take what he gives you.</p>';
+  else{ h+='<p>'+perfText(L)+'</p>'; if(L.missed) h+='<p>I telephoned the shop last night. It rang until it stopped. When that phone rings, Jessica, you answer it. It might be me.</p>'; else if(L.answered) h+='<p>Thank you for picking up when I called. Not everyone on nights does.</p>'; if(L.task) h+='<p>'+(L.chore?'Thank you for remembering to '+L.task+'.':'You did not '+L.task+' before you left. I did it myself. I should not have to.')+'</p>' }
+  if(S.chapter===3&&S.night===1&&!S.nvUnlocked) h+='<p>A man is coming in tonight who can see what you cannot. He will be frightened. Listen to what he tells you about the hour of three.</p>';
   S.task=['Close up properly','close up properly'];
   h+='<p><b>Tonight\'s job:</b> close up properly when the last customer has gone. Wipe the tables, pick up the trash, mop, then take the bags out the back door to the dumpster. '+pick(TASKS)+'</p><p class="sig">The day manager</p>';
   $('noteH').textContent='A note on the register. Chapter '+S.chapter+', night '+S.night; $('noteBody').innerHTML=h;
@@ -1010,11 +1029,10 @@ function elab(r){ const base=r.sauce&&r.cheese?'Sauce and cheese':r.sauce?'Sauce
   return 'I said: '+base+tp+'. '+(r.bake===2?'Bake it twice.':'Bake it once.')+' '+(r.cut==null?'Eight slices, like normal.':r.cut===0?'Do not cut it.':'Cut it into '+r.cut+' slices.'); }
 function makeCust(kind,n,opt){
   const c={kind,seat:null,look:makeLook(kind)};
-  if(kind!=='normal') c.nvLook=makeLook('normal');
   if(kind==='faceless'){c.text='▒▒▒▒ ▒▒ ▒▒▒▒▒▒ ▒▒▒';c.req={sauce:0,cheese:0,tops:[],bake:1,cut:0};return c}
   if(kind==='tall'){c.text='The usual.';c.req={sauce:1,cheese:0,tops:['olive'],bake:2,cut:null};return c}
   if(opt==='invis') c.invis=true;
-  else if(kind==='normal'&&(S.chapter>1||n>=2)&&S.ghostN<2+Math.floor(S.chapter/3)&&Math.random()<.22+S.chapter*.03){ c.ghost=true; S.ghostN++ }
+  else if(kind==='normal'&&(S.chapter>1||n>=2)&&S.ghostN<3+Math.floor(S.chapter/2)&&Math.random()<.4+S.chapter*.03){ c.ghost=true; S.ghostN++; if(S.chapter>=2&&(S.photoN|0)<2&&Math.random()<.55){ c.photo=drawBag('bagF',[0,1,2,3,4,5]); S.photoN=(S.photoN|0)+1 } }
   let pool=S.chapter>1?TPL.concat(TPL2,TPL2):(n===1?TPL.slice(0,6):TPL); if(S.chapter>=4) pool=pool.concat(TPL3,TPL3); if(S.chapter>=6) pool=pool.concat(TPL4,TPL4); if(S.chapter>=8) pool=pool.concat(TPL5,TPL5);
   let t=pick(pool); if(kind==='smiler') while(!t.c||!t.s) t=pick(pool);
   /* "all meat" means every meat on the table, fish included, unless they say otherwise */
@@ -1033,7 +1051,7 @@ function makeCust(kind,n,opt){
   c.text=text;c.req=req;return c;
 }
 function buildQueue(n){
-  const count=8+(S.ups.late?2:0), kinds=Array(count).fill('normal'), pos=[...Array(count).keys()]; S.ghostN=0;
+  const count=10+(S.ups.late?2:0), kinds=Array(count).fill('normal'), pos=[...Array(count).keys()]; S.ghostN=0; S.photoN=0;
   let pool=n>=4?['unblink','faceless','tall']:n>=3?['unblink','faceless']:['unblink'];
   if(S.chapter>1) pool=['unblink','faceless','tall','smiler'].concat(n>=2?['wet']:[],n>=3?['eyes']:[]);
   if(S.chapter>2) pool=['unblink','faceless','tall','smiler','wet','eyes'];
@@ -1042,8 +1060,8 @@ function buildQueue(n){
   if(k>=2&&Math.random()<.4){ const sc=kinds.map((x,i)=>x!=='normal'?i:-1).filter(i=>i>=0), a=sc[0], b=sc[sc.length-1], t=a+1<count?a+1:a-1;
     if(kinds[t]==='normal'){kinds[t]=kinds[b];kinds[b]='normal'} }
   const q=kinds.map(k=>makeCust(k,n));
-  if(S.chapter>2){ q.map((c,i)=>c.kind==='normal'&&i>0?i:-1).filter(i=>i>=0).sort(()=>Math.random()-.5).slice(0,S.chapter>5?2:2+rnd(2)).forEach(i=>{ q[i]=makeCust('normal',n,'invis') });
-    if(n===1&&!S.nvUnlocked) q[0]=shaken() }
+  if(S.chapter>2){ q.map((c,i)=>c.kind==='normal'&&i>=Math.ceil(count/2)?i:-1).filter(i=>i>=0).sort(()=>Math.random()-.5).slice(0,S.chapter>5?2:2+rnd(2)).forEach(i=>{ q[i]=makeCust('normal',n,'invis') });
+    if(n===1&&!S.nvUnlocked) q[Math.ceil(count/2)-1]=shaken() }
   S.witness.splice(0,2).forEach(w=>{ const cand=q.filter(c=>c.kind==='normal'&&!c.back&&!c.ghost&&!c.invis&&!c.shaken); if(!cand.length)return; const c=pick(cand); c.look=w.look;c.back=1;c.scaryTalk=true;c.talk=BACK[w.type] });
   return q;
 }
@@ -1059,7 +1077,7 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
   let rd,scn,cam,W=0,H=0,jess,doorPivot,doorMat,doorA,doorB,doorOpen=0,look,lookT,amb,printTex,handTex,last=0,jessB,jessF,jpath=null,jcb=null,jq=[],jt=0,mode='room',fpK=0,payK=0,clK=0,jessHid=false,drawer,drawerT=0,drawerK=0,paidBill,paidCoin,regCv,regTx,rdCv,rdTx,jarCv,jarTx,jarCap,jarG,jarN=0,jarLvl=0;
   const drops=[], nearLamp=[];
   const keys={};
-  const noop=()=>{}; Object.assign(api,{add:noop,leave:noop,reset:noop,chairs:noop,figure:noop,nv:noop,hands:noop,startClose:noop,endClose:noop,closeInfo:()=>({stage:0,tables:0,trash:0,floor:0}),canMove:()=>false,closeDone:noop,tv:noop,juke:noop,reg:noop,reader:noop,drawer:noop,paid:noop,refund:noop,tips:noop,jar:noop,spots:()=>null,walk:(c,to,d,cb)=>{if(cb)setTimeout(cb,0)},jess:(k,cb)=>{if(cb)cb()}});
+  const noop=()=>{}; Object.assign(api,{add:noop,leave:noop,reset:noop,chairs:noop,figure:noop,nv:noop,hands:noop,startClose:noop,endClose:noop,closeInfo:()=>({stage:0,tables:0,trash:0,floor:0}),canMove:()=>false,closeDone:noop,tv:noop,juke:noop,phone:noop,dark:noop,apparition:noop,reg:noop,reader:noop,drawer:noop,paid:noop,refund:noop,tips:noop,jar:noop,spots:()=>null,walk:(c,to,d,cb)=>{if(cb)setTimeout(cb,0)},jess:(k,cb)=>{if(cb)cb()}});
   if(!T||!host) return api;
   try{ rd=new T.WebGLRenderer({antialias:true}) }catch(e){ return api }
   const ctex=(w,h,draw)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); return new T.CanvasTexture(c) };
@@ -1103,7 +1121,7 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
     Object.defineProperty(mat,'rotation',{get:()=>s.rotation.z,set:v=>{ s.rotation.z=v }}); s.scale.set(w,h,1); ups.push(s);
     s.userData={F:F,B:B||F,face:'f',turn:null,w:w,wt:0,vx:0,vz:0}; return s }
   function skin(c){ const s=c.spr; if(!s) return; const u=s.userData, nv=S.nvLeft>0, alt=nv&&c.frNV, t=c.kind==='tall'&&!alt; u.F=alt?c.frNV:c.fr; u.B=alt?c.frNVB:c.frB; u.w=t?1.05:.9;
-    s.scale.set(u.w,t?4.1:1.8,1); if(c.invis) s.visible=nv; s.material.map=(u.face==='b'?u.B:u.F)[2]; s.material.needsUpdate=true }
+    s.scale.set(u.w,t?4.1:1.8,1); if(c.invis) s.visible=false; s.material.map=(u.face==='b'?u.B:u.F)[2]; s.material.needsUpdate=true }
   /* walking pose, and a quick paper-turn whenever a figure changes between facing us and facing away */
   function pose(s,dt,moving,hover,want){ const u=s.userData; if(want&&want!==u.face&&!u.turn) u.turn={t:0,to:want};
     let sx=u.w; if(u.turn){ u.turn.t+=dt; const k=u.turn.t/260; if(k>=.5) u.face=u.turn.to; sx=u.w*Math.max(.06,Math.abs(Math.cos(Math.min(1,k)*Math.PI))); if(k>=1) u.turn=null }
@@ -1183,6 +1201,17 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
     g.fillStyle='#f3eee0'; g.font='15px Georgia,serif'; const words=items[Math.floor(now/8000)%items.length].split(' '); let line='', y=58; for(const w of words){ if(g.measureText(line+w).width>250){ g.fillText(line,120,y); line=''; y+=19; if(y>156) break } line+=w+' ' } if(y<=156) g.fillText(line,120,y);
     g.fillStyle='#e9d37a'; g.fillRect(0,170,W2,46); g.fillStyle='#1a1210'; g.font='bold 17px Courier New,monospace'; const tk=items.join('   +++   ')+'   +++   ', tw=g.measureText(tk).width, off=(now*.045)%tw; g.fillText(tk,-off,199); g.fillText(tk,tw-off,199); tvTx.needsUpdate=true }
   api.tv=(m,ms)=>{ tvMsg=m; tvUntil=performance.now()+(ms||1500) };
+  /* an old black telephone on the counter, to the left of the register */
+  const phG=cgrp(CX-1.02,CT,-.12); let phOn=false, darkUntil=0;
+  { const pb=Lm(0x17171c); box(.2,.05,.17,pb,0,.025,0,phG); const top=box(.17,.035,.13,pb,0,.062,-.01,phG); top.rotation.x=-.2; const dial=new T.Mesh(new T.CircleGeometry(.05,18),Lm(0xe6dfc8)); dial.rotation.x=-Math.PI/2+.2; dial.position.set(0,.086,.012); phG.add(dial);
+    const hub=new T.Mesh(new T.CircleGeometry(.018,12),pb); hub.rotation.x=-Math.PI/2+.2; hub.position.set(0,.088,.012); phG.add(hub); const hs=new T.Mesh(new T.CylinderGeometry(.016,.016,.2,10),pb); hs.rotation.z=Math.PI/2; hs.position.set(0,.115,-.05); phG.add(hs);
+    box(.05,.04,.06,pb,-.1,.105,-.05,phG); box(.05,.04,.06,pb,.1,.105,-.05,phG); box(.02,.03,.02,pb,-.06,.09,-.05,phG); box(.02,.03,.02,pb,.06,.09,-.05,phG) }
+  const flk=(u,now)=>{ if(now>(u.ft||0)){ u.fs=u.fs>.5||u.fs==null?.1:.85; u.ft=now+(u.fs<.5?160+Math.random()*420:110+Math.random()*300) } return u.fs };
+  api.phone=on=>{ phOn=!!on; if(!on){ phG.rotation.z=0; phG.position.y=CT } };
+  api.dark=ms=>{ darkUntil=performance.now()+ms };
+  /* something that sits in the dining room for a few seconds after closing */
+  api.apparition=ms=>{ const c=makeCust('normal',3); c.kind='normal'; c.ghost=true; c.invis=false; c.talk=null; api.add(c); const sp=pick([[SEATS[1][0],SEATS[1][1]-.5,1],[SEATS[4][0],SEATS[4][1]-.5,1],[SEATS[0][0],SEATS[0][1]-.5,1],[-2.5,-7.7,0],[.35,-1.3,0]]);
+    c.spr.position.set(sp[0],0,sp[1]); c.spr.userData.sit=!!sp[2]; setTimeout(()=>kill(c),ms) };
   /* the jukebox between the menu and the supply corner. It plays when it wants to. */
   const JK=[2.95,-8.7], jkCv=document.createElement('canvas'); jkCv.width=180; jkCv.height=310; const jkTx=new T.CanvasTexture(jkCv), jkLight=new T.PointLight(0xff7ab0,0,4.5); let jkOn=false, jkT=0;
   { const g=cgrp(JK[0],0,JK[1]), wood=Lm(0x4a2a1a); box(.9,1.05,.5,wood,0,.525,0,g); const top=new T.Mesh(new T.CylinderGeometry(.45,.45,.5,22,1,false,Math.PI/2,Math.PI),wood); top.rotation.x=Math.PI/2; top.position.y=1.05; g.add(top);
@@ -1311,20 +1340,23 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
     if(n===5){ hold('mop'); SPL.forEach((p,i)=>{ spills[i].visible=true; target('floor',p[0],p[1],.6,200,spills[i]) }) }
     if(n===7){ hold('bags'); LIT.forEach((p,i)=>{ litter[i].visible=true; target('trash',p[0],p[1],.6,0,litter[i]) }) }
     if(n===8){ hold('bags'); target('kdoor',-4.6,1.3,.7,0,null) }
-    if(n===9){ view('kit'); jq=[]; jess.position.set(KX+7.9,0,KZ+2.1); jess.material.opacity=1; hold(null); carry(null); kBags.visible=true; man.visible=cone.visible=false; dropBox.visible=false; CL.si=0; CL.dn=0; CL.carry=null; CL.dropAt=null; CL.seenMan=0; CL.fa=0;
-      FZK.forEach(k=>fzBox[k].g.visible=fzBox[k].ch<=S.chapter); CL.stock=(CL.stock||['pep']).filter(k=>fzBox[k]&&fzBox[k].ch<=S.chapter); if(!CL.stock.length) CL.stock=['pep']; truckG.visible=CL.truck; truckBoxes.forEach(b=>b.visible=CL.truck); dlShelf.forEach(b=>b.visible=false); kNext() }
+    if(n===9){ CL.fz=!(S.chapter===1&&S.night===1)&&Math.random()<.45?15000:0; CL.fzT=0; view('kit'); jq=[]; jess.position.set(KX+7.9,0,KZ+2.1); jess.material.opacity=1; hold(null); carry(null); kBags.visible=true; man.visible=cone.visible=false; dropBox.visible=false; CL.si=0; CL.dn=0; CL.carry=null; CL.dropAt=null; CL.seenMan=0; CL.fa=0;
+      FZK.forEach(k=>fzBox[k].g.visible=fzBox[k].ch<=S.chapter); CL.stock=(CL.stock||['pep']).filter(k=>fzBox[k]&&fzBox[k].ch<=S.chapter); if(!CL.stock.length) CL.stock=['pep']; truckG.visible=CL.truck; truckBoxes.forEach(b=>b.visible=CL.truck); dlShelf.forEach(b=>b.visible=false); if(CL.fz){ man.position.set(KX+7.55,0,KZ-1.5); man.scale.set(1.2,3.2,1); man.visible=true } kNext() }
     if(n===10){ man.position.set(KX+.62,0,KZ+1.45); man.scale.set(1.3,3.5,1); man.visible=true; kNext() }
     if(n===11){ if(CL.truck){ S.fear=Math.max(0,S.fear-18); hud() } man.visible=false; truckG.visible=false; truckBoxes.forEach(b=>b.visible=false); carry(null); target('kback',KX+5.2,KZ-2.15,.6,0,null) }
-    if(n===12){ view('alley'); jq=[]; jess.position.set(AX+.4,0,AZ-1.4); jess.material.opacity=1; man.position.set(AX+4.2,0,AZ+1.6); man.scale.set(1.3,3.5,1); kBags.visible=false; hold('bags'); man.visible=cone.visible=CL.man; CL.seen=0; CL.grace=1500; CL.ph=-Math.PI/2-performance.now()*.0009; target('dump',AX+7.2,AZ-.9,.8,500,null) }
+    if(n===12){ view('alley'); jq=[]; jess.position.set(AX+.4,0,AZ-1.4); jess.material.opacity=1; man.position.set(AX+4.2,0,AZ+1.6); man.scale.set(1.3,3.5,1); kBags.visible=false; hold('bags'); man.visible=cone.visible=CL.man; CL.lampSeen=0; aLamp.userData.fq=CL.man?.0008:.0021; aLamp.userData.th=CL.man?.45:-.2; if(!CL.man){ man.position.set(AX+3.4,0,AZ+2.55); man.visible=false } CL.seen=0; CL.grace=1500; CL.ph=-Math.PI/2-performance.now()*.0009; target('dump',AX+7.2,AZ-.9,.8,500,null) }
     if(n===13){ hold(null); target('back',AX,AZ-1.5,.7,0,null) } }
   function finish(t){ if(KT.includes(t.type)){ kfin(t); return } scn.remove(t.ring); CL.t.splice(CL.t.indexOf(t),1); if(t.obj) t.obj.visible=false; let ev={sfx:'pop'}; const st=CL.stage;
     if(t.type==='tool'||((st===1||st===3||st===5||st===7)&&!CL.t.length)){ stage(st+1); ev.msg=MSG[st+1] }
-    else if(t.type==='kdoor'){ stage(9); ev.msg='The kitchen. Jessica leaves the bags by the back door. Stock the prep table: walk into the freezer and bring out the '+CL.stock.map(k=>NAMES[k]).join(', ')+'.' }
+    else if(t.type==='kdoor'){ stage(9); ev.msg='The kitchen. Jessica leaves the bags by the back door. Stock the prep table: walk into the freezer and bring out the '+CL.stock.map(k=>NAMES[k]).join(', ')+'.'; if(CL.fz){ ev.msg='He is standing inside the freezer, facing the door. Do not go in. Wait until he leaves.'; ev.bad=true; ev.sfx='sting' } }
     else if(t.type==='dump'){ ev.msg=MSG[13]; ev.sfx='knock'; stage(13) }
     else if(t.type==='back'){ CL.on=false; ev={done:true,sfx:'coin',msg:''} }
     if(CL.cb) CL.cb(ev) }
   function closeTick(dt,now){ if(!CL.on) return; const jx=jess.position.x, jz=jess.position.z; ringM.opacity=.5+.35*Math.sin(now*.006); { const tight=mode==='room'?jx>4.2:mode==='kit'?jx-KX>7.9:jx-AX>9.6; CL.hs=(CL.hs||.36)+((tight?-.36:.36)-(CL.hs||.36))*Math.min(1,dt*.01); held.position.set(jx+CL.hs,jess.position.y,jz+.06) } held.visible=jess.visible;
     if(api.canMove()) for(const t of CL.t.slice()){ if(Math.hypot(jx-t.x,jz-t.z)<t.r){ t.p+=dt; if(t.p>=t.dwell){ const mn={table:'table',sweep:'sweep',floor:'mop'}[t.type]; if(mn){ CL.mini=t; jq=[]; if(CL.cb) CL.cb({mini:mn}); return } finish(t); if(!CL.on) return } } else t.p=0 }
+    if(mode==='kit'&&CL.on&&CL.fz>0){ CL.fz-=dt; CL.fzT+=dt; man.scale.set(1.2,3.2*(1+Math.sin(now*.0019)*.012),1); man.material.rotation=Math.sin(now*.0013)*.03; CL.fa=(CL.fa||0)+dt*.0006; if(CL.fa>=1){ CL.fa-=1; S.fear=Math.min(96,S.fear+1); hud() }
+      if(CL.fz<=0){ CL.fz=0; man.visible=false; if(CL.cb) CL.cb({msg:'The freezer is empty. She did not see him leave. The cold is worse than before. Bring out the '+CL.stock.map(k=>NAMES[k]).join(', ')+'.',sfx:'pop'}) } else if(CL.fzT>=1000){ CL.fzT=0; if(CL.cb) CL.cb({}) } }
+    if(mode==='alley'&&CL.on&&!CL.man){ const off=aLamp.intensity<.6; man.visible=off; if(off&&!CL.lampSeen){ CL.lampSeen=1; if(CL.cb) CL.cb({msg:'Every time the lamp flickers, somebody tall is standing under it. When the light steadies he is gone.',bad:true,sfx:'sting'}) } }
     if(mode==='kit'&&CL.stage===10&&CL.on){ man.scale.set(1.3,3.5*(1+Math.sin(now*.0017)*.014),1); man.material.rotation=Math.sin(now*.0011)*.035+(Math.random()<.02?.05:0);
       if(!kIn(jx,jz)&&api.canMove()){ CL.fa=(CL.fa||0)+dt*.0009*(1+S.del*.6); if(CL.fa>=1){ const n=Math.floor(CL.fa); CL.fa-=n; S.fear=Math.min(96,S.fear+n); hud() }
         if(CL.carry==='dl'&&!CL.dropAt&&Math.random()<dt/1000*Math.max(0,S.fear-40)/60*.3){ const u=jess.userData, v=Math.hypot(u.vx,u.vz)||1; let bx=jx-u.vx/v*.95, bz=jz-u.vz/v*.95; if(v<.2||blocked(bx,bz)){ bx=jx; bz=jz }
@@ -1334,8 +1366,8 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
       CL.grace=Math.max(0,(CL.grace||0)-dt); CL.seen=CL.grace?0:sees||d<.9?CL.seen+dt:Math.max(0,CL.seen-dt*.6); cone.material.opacity=.22+Math.min(.5,CL.seen/800);
       const lo=1+Math.min(.16,CL.seen/2600); man.scale.set(1.3*lo,3.5*lo*(1+Math.sin(now*.0017)*.012),1); man.material.rotation=Math.sin(now*.0011)*.035+(Math.random()<.02?.05:0);
       if(CL.seen>450||d<.9){ CL.on=false; if(CL.cb) CL.cb({caught:true}) } } }
-  api.closeInfo=()=>{ const n=ty=>CL.t.filter(x=>x.type===ty).length, st=CL.stage, c=(a,m,ty)=>st<a?0:st>a?m:m-n(ty); return {stage:st,tables:c(1,5,'table'),sweep:c(3,4,'sweep'),floor:c(5,4,'floor'),trash:c(7,3,'trash'),man:CL.man,stock:[st>9?(CL.stock||[]).length:st===9?CL.si|0:0,(CL.stock||[]).length],dl:CL.truck?[st>10?4:st===10?CL.dn|0:0,4]:null} };
-  api.dbg={jess:jess,CL:CL,live:live,go:(x,z)=>{ jq=(mode==='room'?route:mode==='kit'?kitRoute:alleyRoute)(jess.position.x,jess.position.z,x,z) },busy:()=>jq.length>0||!!jpath,scn:scn,blocked:(x,z)=>blocked(x,z),view:m=>view(m),T:T,cam:cam,P:(x,y,z)=>P(x,y,z)};
+  api.closeInfo=()=>{ const n=ty=>CL.t.filter(x=>x.type===ty).length, st=CL.stage, c=(a,m,ty)=>st<a?0:st>a?m:m-n(ty); return {stage:st,tables:c(1,5,'table'),sweep:c(3,4,'sweep'),floor:c(5,4,'floor'),trash:c(7,3,'trash'),man:CL.man,fz:CL.fz>0?Math.ceil(CL.fz/1000):0,stock:[st>9?(CL.stock||[]).length:st===9?CL.si|0:0,(CL.stock||[]).length],dl:CL.truck?[st>10?4:st===10?CL.dn|0:0,4]:null} };
+  api.dbg={jess:jess,CL:CL,man:man,lamp:aLamp,live:live,go:(x,z)=>{ jq=(mode==='room'?route:mode==='kit'?kitRoute:alleyRoute)(jess.position.x,jess.position.z,x,z) },busy:()=>jq.length>0||!!jpath,scn:scn,blocked:(x,z)=>blocked(x,z),view:m=>view(m),T:T,cam:cam,P:(x,y,z)=>P(x,y,z)};
   /* the kitchen after hours: prep table, walk-in freezer and the delivery door */
   const KX=-60, KZ=0, FZK=['pep','mush','olive','pepper','sausage','onion','pine','bacon','jalap','anchovy'], FZCH=[1,1,1,1,2,2,2,4,6,8], FZC=[0x8c1d16,0xcdbb9d,0x2a2a30,0x3f8a3a,0x6a4630,0xa868a8,0xf2c938,0x8a2a1e,0x3f7a2a,0x7a8a96], FZN=['PEPPERONI','MUSHROOM','OLIVE','PEPPER','SAUSAGE','ONION','PINEAPPLE','BACON','JALAPENO','ANCHOVY'], fzBox={}, dlShelf=[], truckBoxes=[], KT=['fz','prep','truck','fzin','drop','kback'];
   const hBox=new T.Mesh(new T.BoxGeometry(.42,.3,.36),Lm(0x8a6a44)); hBox.position.set(0,.98,0); hBox.visible=false; held.add(hBox);
@@ -1371,11 +1403,11 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
     else if(t.type==='truck'){ if(!CL.dn&&!CL.seenMan){ CL.seenMan=1; ev.msg='Four boxes on the tail lift, and nobody in the cab. Something tall is standing behind the crates in the corner. It was not there a second ago.'; ev.bad=true; ev.sfx='sting' } CL.carry='dl'; carry(0x8a6a44); const b=truckBoxes[3-CL.dn]; if(b) b.visible=false }
     else if(t.type==='fzin'){ CL.carry=null; carry(null); dlShelf[CL.dn].visible=true; CL.dn++; ev.msg=CL.dn>=4?'The last box is on the shelf. When Jessica turns round, the corner is empty and the truck is gone. She never saw a driver. Take the bags out the back door.':'Box '+CL.dn+' of 4 is in the freezer.'; if(CL.dn>=4) ev.sfx='coin' }
     else if(t.type==='drop'){ CL.dropAt=null; dropBox.visible=false; CL.carry='dl'; carry(0x8a6a44); ev.msg='She picks the box back up. Her hands will not stop shaking.' }
-    else if(t.type==='kback'){ ev.msg=CL.man?'Jessica opens the back door a crack. He is standing out there. Stay out of the red light, hide behind the crates, and get to the dumpster.':'The back lot is empty tonight. The dumpster is at the far end.'; ev.bad=CL.man; ev.sfx=CL.man?'sting':'pop'; stage(12); if(CL.cb) CL.cb(ev); return }
+    else if(t.type==='kback'){ ev.msg=CL.man?'Jessica opens the back door a crack. He is standing out there. Stay out of the red light, hide behind the crates, and get to the dumpster.':'The back lot looks empty tonight. The lamp will not stop flickering. The dumpster is at the far end.'; ev.bad=CL.man; ev.sfx=CL.man?'sting':'pop'; stage(12); if(CL.cb) CL.cb(ev); return }
     kNext(); if(CL.cb) CL.cb(ev) }
   api.closeDone=()=>{ const t=CL.mini; CL.mini=null; if(t&&CL.on&&CL.t.includes(t)) finish(t) };
   api.startClose=(m,cb,o)=>{ o=o||{}; CL.stock=(o.stock||['pep']).slice(); CL.truck=!!o.truck; CL.si=0; CL.dn=0; CL.mini=null; CL.on=true; CL.man=m; CL.cb=cb; CL.seen=0; stage(0) };
-  api.endClose=()=>{ carry(null); dropBox.visible=false; kBags.visible=false; man.position.set(AX+4.2,0,AZ+1.6); CL.on=false; CL.mini=null; CL.stage=0; clearTargets(); [man,cone].concat(dirt,litter,spills,crumbs).forEach(o=>o.visible=false); hold(null); if(mode!=='room'){ view('room'); jess.position.set(JHOME[0],0,JHOME[1]) } jq=[]; jess.userData.rest='b'; jess.visible=true };
+  api.endClose=()=>{ CL.fz=0; carry(null); dropBox.visible=false; kBags.visible=false; man.position.set(AX+4.2,0,AZ+1.6); CL.on=false; CL.mini=null; CL.stage=0; clearTargets(); [man,cone].concat(dirt,litter,spills,crumbs).forEach(o=>o.visible=false); hold(null); if(mode!=='room'){ view('room'); jess.position.set(JHOME[0],0,JHOME[1]) } jq=[]; jess.userData.rest='b'; jess.visible=true };
 
   /* Jessica: scripted walks, and walking her around yourself */
   const GAPX=4.4, side=z=>z>.84?1:z<-.84?-1:0, CR=.3, OB=[];
@@ -1402,8 +1434,8 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
   function alleyRoute(x0,z0,x1,z1){ const a=x0-AX, b=x1-AX; if(Math.min(a,b)<3.3&&Math.max(a,b)>5.1){ const lane=AZ+(z0-AZ<-.2&&z1-AZ<-.2?-1.64:.1), s1=a<b?3.05:5.35, s2=a<b?5.35:3.05; return [[AX+s1,lane],[AX+s2,lane],[x1,z1]] } return [[x1,z1]] }
   function bodies(self){ const a=[]; live.forEach(c=>{ const s=c.spr; if(s&&s!==self&&!s.userData.sit) a.push(s.position) }); if(jess!==self&&jess.visible&&mode==='room') a.push(jess.position); return a }
   function blocked(x,z){ if(mode==='kit'){ const lx=x-KX, lz=z-KZ; return lx<.5||lx>8.5||lz>2.7||lz<-2.55||(lx<4.45&&lz<-1.7)||(lx<1.1&&lz>-1.6&&lz<.4)||(lx>5.8&&lx<6.4&&lz<-.35)||(lz>-.9&&lz<-.3&&((lx>5.8&&lx<7.2)||lx>7.9))||(lx>6.4&&lz<-2.2)||(Math.abs(lx-.85)<.7&&Math.abs(lz-2.2)<.65)||(lx>7.95&&lz>-.4&&lz<.95)
-      ||(kBags.visible&&Math.hypot(lx-4.55,lz+2.27)<.5)||(man.visible&&Math.hypot(lx-.62,lz-1.45)<.75) }
-    if(mode==='alley'){ const lx=x-AX, lz=z-AZ; return lx<-.9||lx>10.4||lz<-1.85||lz>2.75||(lx>7.1&&lz<-.3)||(lx>3.3&&lx<5.1&&lz>-1.42&&lz<-.2)||Math.hypot(lx-2.6,lz-2.3)<.45||(lx>.1&&lx<1.7&&lz>1.2) }
+      ||(CL.fz>0&&lx>6.2&&lz<-.3)||(kBags.visible&&Math.hypot(lx-4.55,lz+2.27)<.5)||(man.visible&&CL.stage===10&&Math.hypot(lx-.62,lz-1.45)<.75) }
+    if(mode==='alley'){ const lx=x-AX, lz=z-AZ; if(!CL.man&&CL.on&&Math.hypot(lx-3.4,lz-2.55)<.7) return true; return lx<-.9||lx>10.4||lz<-1.85||lz>2.75||(lx>7.1&&lz<-.3)||(lx>3.3&&lx<5.1&&lz>-1.42&&lz<-.2)||Math.hypot(lx-2.6,lz-2.3)<.45||(lx>.1&&lx<1.7&&lz>1.2) }
     if(x<-4.98||x>4.98||z<-8.45||z>2.25||(x<3.75&&Math.abs(z)<.84)||OB.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+CR)) return true;
     const jp=jess.position; return bodies(jess).some(p=>{ const d=Math.hypot(x-p.x,z-p.z); return d<.62&&d<Math.hypot(jp.x-p.x,jp.z-p.z) }) }
   /* walk a figure toward a point, curving round furniture and other figures instead of through them */
@@ -1460,7 +1492,7 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
   api.chairs=turn=>chairs.forEach(c=>c.target=turn?0:c.base);
   api.figure=ms=>{ doorMat.map=doorB; doorMat.needsUpdate=true; setTimeout(()=>{ doorMat.map=doorA; doorMat.needsUpdate=true },ms) };
   api.nv=()=>{ const on=S.nvLeft>0; nvObjs.forEach(o=>o.visible=on&&(!o.userData.ch3||S.chapter>=3)); live.forEach(skin); if(mode==='room') amb.color.setHex(on?0x7aa884:0x7a6a60) };
-  api.reset=()=>{ api.endClose(); live.slice().forEach(kill); jpath=null; jcb=null; jq=[]; jess.position.set(JHOME[0],0,JHOME[1]); Object.assign(jess.userData,{rest:'b',face:'b',turn:null,vx:0,vz:0}); jess.visible=true; jess.material.opacity=1; api.chairs(false); api.nv(); api.juke(false); camB.set(3.4,2.7,4.8); fpK=payK=0; drawerT=0; api.reg(); api.reader(); api.jar() };
+  api.reset=()=>{ api.endClose(); live.slice().forEach(kill); jpath=null; jcb=null; jq=[]; jess.position.set(JHOME[0],0,JHOME[1]); Object.assign(jess.userData,{rest:'b',face:'b',turn:null,vx:0,vz:0}); jess.visible=true; jess.material.opacity=1; api.chairs(false); api.nv(); api.juke(false); api.phone(false); darkUntil=0; camB.set(3.4,2.7,4.8); fpK=payK=0; drawerT=0; api.reg(); api.reader(); api.jar() };
 
   const camB=new T.Vector3(3.4,2.7,4.8);
   const CLP=[0,10.4,.9], CLL=new T.Vector3(0,0,-4.7);
@@ -1516,12 +1548,14 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
       if(fpK>0) jess.material.opacity*=Math.max(0,1-e*1.8);
       nearLamp.forEach(o=>o.visible=clK<.5); document.getElementById('dining').classList.toggle('fp',fpK>.5) }
     else { cam.lookAt(look); clK=0; scn.fog.near=mode==='kit'?17:11; scn.fog.far=mode==='kit'?40:26 }
+    if(phOn){ phG.rotation.z=Math.sin(now*.06)*.07; phG.position.y=CT+Math.abs(Math.sin(now*.05))*.012 }
+    if(mode==='room') amb.intensity=now<darkUntil?.1:1;
     if(mode==='room'&&jkOn&&now-jkT>110){ jkT=now; jkDraw(now,true); jkLight.intensity=.6+.3*Math.sin(now*.011) }
     if(mode==='room'){ if(now-clkT>250){ clkT=now; clkDraw(now) } if(now-tvT>(now<tvUntil?70:200)){ tvT=now; tvDraw(now) } }
     drawerK+=(drawerT-drawerK)*Math.min(1,dt*.012); drawer.position.z=drawerK*.28;
     for(let i=drops.length-1;i>=0;i--){ const d=drops[i]; d.t+=dt; if(d.t<0) continue; const k=Math.min(1,d.t/520), top=.9, end=.03+jarLvl*.215; d.m.visible=true; d.m.position.y=CT+top-(top-end)*k*k; d.m.rotation.x+=dt*.011; d.m.rotation.z+=dt*.007;
       if(k>=1){ scn.remove(d.m); drops.splice(i,1); jarN=Math.min(S.jar.length,jarN+1); jarDraw() } }
-    const sc=document.body.classList.contains('scary'); lights.forEach(l=>l.intensity=l.userData.i*(l.userData.fl?(Math.sin(now*.0008)>.45?(Math.random()<.45?.15:.85):1):sc&&Math.random()<.05?.2:1)); lampCone.material.opacity=.07*aLamp.intensity/1.2; lampPool.material.opacity=.16*aLamp.intensity/1.2;
+    const sc=document.body.classList.contains('scary'); lights.forEach(l=>l.intensity=(now<darkUntil?.02:1)*l.userData.i*(l.userData.fl?(Math.sin(now*(l.userData.fq||.0008))>(l.userData.th==null?.45:l.userData.th)?flk(l.userData,now):1):sc&&Math.random()<.05?.2:1)); lampCone.material.opacity=.07*aLamp.intensity/1.2; lampPool.material.opacity=.16*aLamp.intensity/1.2;
     { cam.getWorldDirection(v2); const tilt=-Math.asin(Math.max(-1,Math.min(1,-v2.y)))*.35; for(let i=ups.length-1;i>=0;i--){ const m=ups[i]; if(!m.parent){ ups.splice(i,1); continue } m.rotation.y=Math.atan2(cam.position.x-m.position.x,cam.position.z-m.position.z); m.rotation.x=tilt } }
     rd.render(scn,cam);
     if(mode!=='room') return;
@@ -1693,16 +1727,18 @@ $('bTalk').onclick=()=>{ if(S.phase!=='talk')return; const c=S.cust;
     if(merge){ $('talk').classList.remove('on'); $('ans').classList.add('on'); S.phase='order'; say('Take the order: Yes! or What?') }
     if(first&&/jukebox broken/i.test(T[0])){ S.jukeAt=0; jukeStart() }
     if(first){
-    if(c.shaken){ S.nvUnlocked=true; S.nvLeft=600; setNV(); save(); sfx.coin(); say('He presses a pair of green-lensed glasses into Jessica\'s hand. Night vision is on for 10 minutes. Look at the floor.',true) }
+    if(c.shaken){ addFear(4,'He keeps looking up at the clock.') }
     else if(c.scaryTalk) addFear(c.fearTalk||7,c.ghost?'A cold weight settles in Jessica\'s chest. Dread rises.':'You can\'t stop thinking about that. Dread rises.'); } }
+  else if(c.ghost&&c.photo!=null&&!c.photoDone){ c.photoDone=1; $('talk').classList.remove('on'); $('bubble').textContent=pick(['Wait. Before I order. I kept a photograph. Look.','I have a picture of how it was. Here. Look at it properly.','Do you want to see what this place really is? Look.']); setTimeout(()=>playFlash(c.photo,()=>{ if(S.cust!==c||S.phase!=='talk') return; $('bubble').textContent=c.shown||c.text; $('ans').classList.add('on'); S.phase='order'; say('Take the order: Yes! or What?') }),1900) }
   else{ $('talk').classList.remove('on'); $('bubble').textContent=c.shown||c.text; $('ans').classList.add('on'); S.phase='order'; say('Take the order: Yes! or What?') } };
 $('bYes').onclick=()=>{ if(S.phase!=='order')return; const c=S.cust; $('ans').classList.remove('on'); gab('Yes!',JVOICE);
   const go=()=>{
   const sat=c.kind!=='tall'&&!c.shaken&&Math.random()<.5&&sit(c,false);
   $('bubble').textContent=c.invis?(sat?'(Footsteps cross the room. A chair pulls itself out.)':'(Something is still standing at the counter.)'):sat?'(They take a table and wait.)':'(They wait at the counter.)';
   $('ticket').textContent='Order: '+(c.invis?c.shown:c.text)+(c.heard?'  '+c.heard:'');
+  if(c.shaken&&!S.nvUnlocked){ S.nvUnlocked=true; S.nvLeft=1; save(); setTimeout(()=>{ $('hClock').textContent='3:00 AM'; setNV(); scareCut(3600); addFear(6,'The clock over the door says 3:00. Something green is sweating out of the walls. There are handprints on the counter, and footprints in a line all the way back to the door.') },500) }
   S.phase='cook'; S.elapsed=0; R3.jess(true);
-  setTimeout(()=>{ if(S.phase==='cook'){show('kitchen');say(S.fear>=35?'Jessica\'s hands are shaking. Spreading and placing toppings is harder.':'',S.fear>=35)} },R3.ok?1700:800) };
+  setTimeout(()=>{ if(S.phase==='cook'){show('kitchen'); if(S.noteAt&&S.idx===S.noteAt){ S.noteAt=0; setTimeout(foundNote,900) } say(S.fear>=35?'Jessica\'s hands are shaking. Spreading and placing toppings is harder.':'',S.fear>=35)} },R3.ok?1700:800) };
   const price=c.kind==='normal'?30+c.req.tops.length*18:{unblink:70,faceless:60,tall:90,smiler:75,wet:70,eyes:85}[c.kind], method=c.kind!=='normal'||c.ghost||c.invis?'coin':(c.pm=c.pm||(Math.random()<.45?'card':'cash'));
   S.phase='pay'; hideBubble(); if(c.after&&c.merge&&!c.invis) $('bubble').innerHTML='<i>Jessica: "'+c.after[0]+'"</i><br>'+c.after[1]; c.paid=price; S.money+=price; S.nightEarn+=price; hud();
   say('Rang up '+fm(price)+'. '+(c.invis&&!(S.nvLeft>0)?'Old coins slide across the counter by themselves.':method==='card'?'They swipe a card.':method==='coin'?'It pays in old coins.':'They pay cash.'));
@@ -1714,11 +1750,11 @@ const UPS=[['sauce','Sauce spreader','Tap the sauce tub and it covers the whole 
  ['olive','Olive roller','Tap the tub and it lays out the olives.',350],['pepper','Pepper slicer','Tap the tub and it lays out the peppers.',350],
  ['sausage','Sausage dropper','Tap the tub and it lays out the sausage.',350,2],['onion','Onion ringer','Tap the tub and it lays out the onions.',350,2],['pine','Pineapple chopper','Tap the tub and it lays out the pineapple.',350,2],
  ['bacon','Bacon layer','Tap the tub and it lays out the bacon.',350,4],['jalap','Jalapeño slicer','Tap the tub and it lays out the jalapeños.',350,6],['anchovy','Anchovy tin','Tap the tub and it lays out the anchovies.',350,8],
- ['happy','Jukebox repair','The jukebox plays properly and more often. Everyone stays happy 40% longer.',600],['late','Late licence','The shift runs two more hours, until 8 AM, with two more customers a night.',800]];
+ ['happy','Jukebox repair','The jukebox plays properly and more often. Everyone stays happy 40% longer.',600],['late','Late licence','The shift runs two more hours, until 9 AM, with two more customers a night.',800]];
 function save(){ try{localStorage.setItem('gsp-save2',JSON.stringify({night:S.night,money:S.money,ups:S.ups,chapter:S.chapter,loop:S.loop,pro:S.pro,nvU:S.nvUnlocked,nvOwn:S.nvOwn,fainted:S.fainted,last:S.last}))}catch(e){} }
 function tubs(){ document.body.classList.toggle('ch2',S.chapter>1); [4,6,8].forEach(n=>document.body.classList.toggle('ch'+n,S.chapter>=n)); document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('auto',!!S.ups[b.dataset.tool])) }
 function renderShop(){ $('shop').innerHTML='<h2>Upgrades. Till: '+fm(S.money)+'</h2>'+UPS.filter(u=>(u[4]||1)<=S.chapter).map(u=>'<div class="up"><span>'+u[1]+'</span><small>'+u[2]+'</small><button data-up="'+u[0]+'"'+(S.ups[u[0]]||S.money<u[3]?' disabled':'')+'>'+(S.ups[u[0]]?'Owned':'$'+u[3])+'</button></div>').join('')
-    +(S.nvUnlocked?'<div class="up"><span>Night-vision glasses</span><small>One pair, good for 10 minutes of your next shift. Shows invisible customers, and the strange ones as they once were.</small><button data-up="nv"'+(S.nvOwn||S.money<150?' disabled':'')+'>'+(S.nvOwn?'Packed for tonight':'$150')+'</button></div>':'') }
+     }
 $('shop').addEventListener('click',e=>{ const b=e.target.closest('button[data-up]'); if(!b)return;
   if(b.dataset.up==='nv'){ if(S.nvOwn||S.money<150)return; S.money-=150;S.nvOwn=1;sfx.coin();hud();save();renderShop();return }
   const u=UPS.find(x=>x[0]===b.dataset.up);
@@ -1764,7 +1800,7 @@ function payFP(c,price,method,done){ const card=method==='card', live=()=>S.phas
   setTimeout(()=>{ if(!live()) return; if(card){ R3.reader('APPROVED'); R3.reg('TOTAL',price,tag,'APPROVED'); tone(1400,.09,'square',.05); tone(1900,.14,'square',.05,.12) } else { R3.paid(method); R3.reg('TOTAL',price,tag,'PAID'); tone(1568,.08,'square',.05); tone(2093,.2,'sine',.08,.09) } },card?1740:1480);
   setTimeout(()=>R3.drawer(false),2450);
   setTimeout(()=>{ $('fpArm').innerHTML=''; done() },2950) }
-function fpArm(c,method,sp){ const el=$('fpArm'); if(!el||!sp||!sp.W) return; const nv=S.nvLeft>0, vis=!c.invis||nv, strange=c.kind!=='normal'&&!(nv&&c.nvLook), L=nv&&c.nvLook?c.nvLook:c.look, sk=strange?'#b9b3a6':c.ghost?'#bcd8ee':(L.skin||'#e2b594'), sl=strange?'#141011':(L.shirt||'#444444');
+function fpArm(c,method,sp){ const el=$('fpArm'); if(!el||!sp||!sp.W) return; const nv=S.nvLeft>0, vis=!c.invis, strange=c.kind!=='normal'&&!(nv&&c.nvLook), L=nv&&c.nvLook?c.nvLook:c.look, sk=strange?'#b9b3a6':c.ghost?'#bcd8ee':(L.skin||'#e2b594'), sl=strange?'#141011':(L.shirt||'#444444');
   const card=method==='card', t=card?sp.r0:sp.drawer, t1=card?sp.r1:t, o=card?sp.sideR:sp.sideL, k=Math.max(.5,sp.hand/50), dx=o[0]-t[0], dy=o[1]-t[1], len=Math.max(150,Math.hypot(dx,dy)/k), ang=Math.atan2(dx,-dy)*180/Math.PI, f=n=>n.toFixed(1), ln=shade(sk,-90), op=c.ghost?' opacity=".6"':'';
   const held=card?'<g><rect x="-34" y="-34" width="68" height="44" rx="5" fill="#2f4a7a" stroke="#101a2c" stroke-width="2"/><rect x="-34" y="-24" width="68" height="9" fill="#0c0f16"/><rect x="-26" y="-8" width="14" height="10" rx="2" fill="#d8b84a"/></g>'
     :method==='coin'?'<g class="fa-held"><ellipse cx="-12" cy="-4" rx="13" ry="13" fill="#b89a3a" stroke="#5a4a14" stroke-width="2"/><ellipse cx="10" cy="2" rx="12" ry="12" fill="#9a8030" stroke="#5a4a14" stroke-width="2"/><path d="M-17 -4h10M5 2h10" stroke="#5a4a14" stroke-width="2"/></g>'
@@ -1828,8 +1864,10 @@ function knock(){ $('knock').classList.add('on');sfx.knock();
 $('bDoor').onclick=()=>{ $('knock').classList.remove('on'); addFear(35,'You opened it. Nobody was there. The door closed by itself, from the inside.') };
 function lightsOut(){ S.blackout=true;S.touched=false;document.body.classList.add('blackout');sfx.out();say('The lights went out.',true);
   setTimeout(()=>{S.blackout=false;document.body.classList.remove('blackout');if(!S.touched&&S.phase==='cook')say('The lights are back. Keep working.')},4500) }
-setInterval(()=>{ if(!S.paused&&S.nvLeft>0&&S.phase!=='idle'&&S.phase!=='over'&&S.phase!=='faint'){ S.nvLeft-=.1; if(S.nvLeft<=0){S.nvLeft=0;setNV();say('The night-vision glasses flicker and go dark.',true)} else if(Math.round(S.nvLeft*10)%10===0) nvHud() }
+setInterval(()=>{ 
   if(!S.paused&&S.dScare&&(S.phase==='talk'||S.phase==='order')){S.dwell+=.1;if(S.dwell>=S.dAt){S.dScare=false;diningScare()}}
+  if(!S.paused){ if(S.ring){ S.ring.t-=.1; if(++S.ring.n%17===0) ringBell(); if(S.ring.t<=0) phoneStop(false) } else if(S.ringAt&&(S.phase==='talk'||S.phase==='order'||S.phase==='deliver')){ S.ringC+=.1; if(S.ringC>=S.ringAt){ S.ringAt=0; phoneRing() } }
+    if(S.phase==='close'&&!Clean.on&&(S.clN|0)<(S.chapter===1&&S.night===1?1:3)){ const st=R3.closeInfo().stage; if(st>=1&&st<=7){ S.clT+=.1; if(S.clT>=S.clAt){ S.clT=0; S.clAt=16+Math.random()*14; closeScare() } } } }
   if(!S.paused&&LIVE.includes(S.phase)&&S.jukeAt){ S.jukeC+=.1; if(S.jukeC>=S.jukeAt){ S.jukeAt=0; jukeStart() } }
   if(!S.paused&&LIVE.includes(S.phase)){ const n=scaryIn(), was=S.fear;
     if(n) S.fear=Math.max(S.fear,Math.min(90,S.fear+.018*n*(S.nvLeft>0?.5:1))); else S.fear=S.fear>S.del*24?Math.max(S.del*24,S.fear-.025):S.fear+.02; if(S.del>.08&&LIVE.includes(S.phase)&&Math.random()<S.del*.0045) halluc();
@@ -1868,23 +1906,23 @@ function kWhisper(){ whisperIn(document.querySelector('.kgrid')); addFear(8,'Som
 const PRO=[
  ['<div class="pole"></div><div class="flyer"><b>HELP WANTED</b>Night shift at<br>GRAVEYARD PIZZA<br><small>No experience needed.<br>Start tonight.</small></div>',
   'Jessica was three weeks behind on rent when she saw the flyer taped to a lamppost. Every other notice on the street was faded by rain. This one looked like it had been put up a minute ago.'],
- ['<div class="pj">'+faceSVG(JESS)+'</div><div class="callb">"You\'re hired. Midnight. The key is under the mat, Jessica."</div>',
+ ['<div class="pj">'+faceSVG(JESS)+'</div><div class="callb">"You\'re hired. Eleven tonight. The key is under the mat, Jessica."</div>',
   'She called the number. It rang once. The voice on the other end offered her the job before she had said a word. She was sure she never told it her name.'],
  ['<div class="street mini"><div class="moon"></div><div class="shopx"><div class="sgn">GRAVEYARD PIZZA</div><div class="wnd"></div><div class="cd"></div></div><div class="gnd"></div></div>',
   'The shop was older than the street around it: brick walls, rusty pipes, floors scrubbed spotless. The neon sign was already on and the ovens were already warm. Nobody was inside.'],
  ['<div class="pnote">Jessica,<br>read every note.<br>Follow every rule.<br>Do not open the back door.<br>They will know your name. Do not answer to it.</div><div class="pj">'+faceSVG(JESS)+'</div>',
   'On the register sat a stack of handwritten notes signed "the day manager", and an apron with JESSICA already stitched across it. The thread was yellow with age.'],
  ['<div class="bigdoor"><div class="fig stay"></div></div>',
-  'The last line of the first note was underlined twice: "Whatever comes through that door, you still have to make its pizza." Behind her, the bell over the door rang. It was exactly midnight.']];
+  'The last line of the first note was underlined twice: "Whatever comes through that door, you still have to make its pizza." Behind her, the bell over the door rang. It was exactly eleven.']];
 let proI=0,proT1=null,proT2=null;
 let MOV=PRO, movEnd=()=>endPro();
 const BED='<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%"><rect width="400" height="230" fill="#3a3144"/><rect y="170" width="400" height="60" fill="#2a2018"/><rect x="232" y="24" width="120" height="96" fill="#f6c98a" stroke="#1c1512" stroke-width="6"/><path d="M232 96 Q292 60 352 96 V120 H232Z" fill="#f28a4a"/><circle cx="292" cy="92" r="17" fill="#fff3c8"/><path d="M292 24 V120 M232 72 H352" stroke="#1c1512" stroke-width="4"/><path d="M232 120 L150 230 H400 V160Z" fill="#f6c98a" opacity=".16"/><rect x="24" y="128" width="210" height="58" rx="8" fill="#6a4a5a"/><rect x="24" y="110" width="20" height="92" rx="4" fill="#4a3324"/><rect x="34" y="120" width="62" height="26" rx="10" fill="#efe8d8"/><path d="M92 136 Q150 116 232 134 V186 H92Z" fill="#8a5a6e"/><circle cx="70" cy="128" r="13" fill="#e6b89c"/><path d="M56 126 Q60 108 80 114 Q88 120 84 130 Q74 118 56 126Z" fill="#8a2a1c"/><rect x="262" y="150" width="70" height="34" rx="4" fill="#15151a" stroke="#000" stroke-width="2"/><text x="297" y="175" text-anchor="middle" font-family="Courier New,monospace" font-weight="bold" font-size="22" fill="#ff3b2f">6:00</text><rect x="250" y="184" width="94" height="30" fill="#4a3324"/></svg>';
-const ENDING=[[aptSVG(true),'Jessica wakes up in her own bed. Sunlight. The alarm says 6:00. There is no apron on the chair and no flour under her nails.'],
+const ENDING=[[aptSVG(true),'Jessica wakes up in her own bed. Sunlight. The alarm says 7:10. There is no apron on the chair and no flour under her nails.'],
  ['<div class="pj">'+faceSVG(JESS)+'</div><div class="callb">"It was a dream. All of it. Ten weeks in one night."</div>','A pizza shop that never closed. Customers who did not blink. A tall man in the back lot. She laughs at herself in the mirror, gets dressed and goes out to look for work.'],
  [PRO[0][0],'She is three weeks behind on rent. On the lamppost at the corner there is a flyer. Every other notice on the street is faded by rain. This one looks like it was put up a minute ago.'],
  [PRO[0][0],'HELP WANTED. Night shift at Graveyard Pizza. Jessica has read these words before. She knows the number by heart. She knows what the voice will say before she dials.'],
  [PRO[1][0],'It was never a dream. The dead ones told her every night, and she did not listen: they used to work here, and they could never leave. Neither can she.'],
- ['<div class="pj">'+faceSVG(JESS)+'</div><div class="callb">Chapter 1, night 1.</div>','Midnight. The key is under the mat. It always is.']];
+ ['<div class="pj">'+faceSVG(JESS)+'</div><div class="callb">Chapter 1, night 1.</div>','Eleven at night. The key is under the mat. It always is.']];
 /* Jessica's room: one rented room, a mattress on pallets, and a pile of bills. Night when she wakes there after being caught, sunrise in the ending. */
 function aptSVG(day){ const wall=day?'#5d5268':'#2c2839', flr=day?'#4a3626':'#221812', sky=day?'#f6c98a':'#0a1030', r=(x,y,w,h,f,e)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(e||'')+'/>';
   let o='<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%">'+r(0,0,800,450,wall);
@@ -1921,7 +1959,7 @@ function aptSVG(day){ const wall=day?'#5d5268':'#2c2839', flr=day?'#4a3626':'#22
     +'<path d="M158 176 Q150 214 164 226 Q160 196 172 184Z M216 176 Q226 212 212 228 Q214 196 204 184Z" fill="#7a3f26"/><ellipse cx="187" cy="180" rx="23" ry="26" fill="#f0cfb6"/><path d="M163 176 Q166 148 190 150 Q214 150 212 180 Q200 160 180 166 Q170 168 163 176Z" fill="#7a3f26"/>'
     +(day?'<path d="M176 182 q5 3 10 0 M194 182 q5 3 10 0" fill="none" stroke="#3a2a22" stroke-width="2"/><path d="M182 196 q6 3 12 0" fill="none" stroke="#8a4a3a" stroke-width="2"/>':'<ellipse cx="180" cy="181" rx="5" ry="6" fill="#fff"/><ellipse cx="198" cy="181" rx="5" ry="6" fill="#fff"/><circle cx="181" cy="182" r="2.4" fill="#2a1a12"/><circle cx="199" cy="182" r="2.4" fill="#2a1a12"/><ellipse cx="189" cy="198" rx="4" ry="5" fill="#5a2a22"/><path d="M168 168 q2 6 0 10 M210 166 q3 6 1 11" stroke="#bfe0ff" stroke-width="2" fill="none" opacity=".8"/>');
   /* milk-crate nightstand: alarm clock, cracked phone on charge, a glass */
-  o+=r(448,270,58,48,'#c8602a',' stroke="#7a3410" stroke-width="2"')+[0,1,2].map(i=>[0,1].map(j=>r(454+i*17,278+j*18,12,12,'#7a3410',' opacity=".7"')).join('')).join('')+r(452,246,40,24,'#0a0a0a',' rx="3" stroke="#333" stroke-width="2"')+'<text x="472" y="263" text-anchor="middle" font-family="Courier New,monospace" font-weight="bold" font-size="13" fill="#ff3b2f">'+(day?'6:00':'11:41')+'</text>'
+  o+=r(448,270,58,48,'#c8602a',' stroke="#7a3410" stroke-width="2"')+[0,1,2].map(i=>[0,1].map(j=>r(454+i*17,278+j*18,12,12,'#7a3410',' opacity=".7"')).join('')).join('')+r(452,246,40,24,'#0a0a0a',' rx="3" stroke="#333" stroke-width="2"')+'<text x="472" y="263" text-anchor="middle" font-family="Courier New,monospace" font-weight="bold" font-size="13" fill="#ff3b2f">'+(day?'7:10':'10:41')+'</text>'
     +r(494,256,10,14,'#cfe6ff',' opacity=".5"')+'<g transform="rotate(12 520 312)">'+r(510,306,24,12,'#15151a',' rx="2"')+'<path d="M514 308 l6 6 l4 -5 l6 7" fill="none" stroke="#8a8f94" stroke-width="1"/></g><path d="M534 314 Q560 330 600 318 L690 318" fill="none" stroke="#e8e2d0" stroke-width="1.5"/>';
   /* the floor: a worn rug, unpaid bills, a pizza box from work, noodle cups, laundry, the heater */
   o+='<ellipse cx="330" cy="392" rx="170" ry="30" fill="#6a2a2a" opacity=".75"/><ellipse cx="330" cy="392" rx="130" ry="20" fill="none" stroke="#c9a84a" stroke-opacity=".4" stroke-width="3" stroke-dasharray="10 8"/>';
@@ -1945,7 +1983,7 @@ function proScene(){ const art=MOV[proI][0], text=MOV[proI][1], el=$('proT'), la
   clearTimeout(proT1); proT1=setTimeout(()=>{ if(last)sfx.sting(); const sh=document.querySelector('#proArt .shot'); if(sh)sh.classList.add('out');
     proT1=setTimeout(()=>{ if(!last){proI++;proScene()} else movEnd() },400) },last?5200:4400) }
 function endPro(){ clearTimeout(proT1); clearInterval(proT2); S.pro=1; save(); $('ovPro').classList.remove('on'); showNote(S.night,startNight) }
-$('bProS').onclick=()=>movEnd();
+
 $('bNew').onclick=()=>{ const nb=$('bNew'); if(hasSave()&&!nb.dataset.sure){ nb.dataset.sure=1; nb.textContent='Erase your progress and start over? Click again to confirm'; return }
   try{localStorage.removeItem('gsp-save2')}catch(e){} S.last=null;S.task=null; S.night=1;S.chapter=1;S.money=0;S.fear=0;S.ups={};S.pro=0;S.witness=[];S.usedLooks={};S.nvUnlocked=false;S.nvOwn=0;S.fainted=false;hud();tubs();
   tone(440,.01,'sine',.001); $('ovTitle').classList.remove('on'); playNews(playPro) };
@@ -1969,14 +2007,14 @@ const GHOSTDARK=[
 ["I only meant to cover one shift.","How long ago was that?","What year is it? No. Don't tell me."]];
 function drawBag(k,arr){ if(!S[k]||!S[k].length) S[k]=arr.slice().sort(()=>Math.random()-.5); return S[k].pop() }
 function shaken(){ const c=makeCust('normal',1); c.ghost=false; c.invis=false; c.shaken=true; c.scaryTalk=false;
-  c.talk=["Do you not see them? The line. It goes out your door and down the street.","There's nobody in here but you.","Take these. I can't wear them anymore. Put them on and look at your floor."];
-  c.text='A plain cheese pie. To go. I am never coming back here.'; c.req={sauce:1,cheese:1,tops:[],bake:1,cut:null}; return c }
+  c.talk=["Are you still serving? Good. I had to get off the street before three.","What happens at three?","You're new. At three o'clock this place stops pretending.","Pretending what?","That it's empty. When I've gone, look at your floor. Look at your walls. They have been standing in line behind me this whole time."];
+  c.text='A plain cheese pie. To go. I will not be in here at three.'; c.req={sauce:1,cheese:1,tops:[],bake:1,cut:null}; return c }
 const FAINTPS="I know what happened last night, Jessica, and I am not calling it fainting. You slept on the job. Customers stood at that counter ringing the bell for hours. Some of them do not have hours to spare. Some of them have nothing but hours, and they will remember your face. This goes in your file. Do not let me find you on that floor again.";
 
 const NVNAME={unblink:'the one that does not blink',faceless:'the one with no face',tall:'the tall one',smiler:'the one that smiles too wide',wet:'the dripping one',eyes:'the one with too many eyes'};
-function portrait(c){ const nv=S.nvLeft>0; if(c.invis) return nv?faceSVG({kind:'normal',look:c.look}):'<svg viewBox="0 0 200 230"></svg>'; return faceSVG(nv&&c.nvLook?{kind:'normal',look:c.nvLook}:c) }
-function nvTag(c){ const t=$('nvTag'), x=!c?'':c.invis?'Glasses show: an invisible customer.':c.kind!=='normal'?'Glasses show it as it once was. It is still '+NVNAME[c.kind]+(c.kind==='eyes'?' ('+c.look.eyes+' eyes)':'')+'.':c.ghost?'Glasses show: a ghost.':''; t.textContent=x; t.classList.toggle('on',!!x) }
-function nvHud(){ const s=Math.ceil(S.nvLeft); $('hNV').textContent=s>0?'Night vision '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'' }
+function portrait(c){ const nv=S.nvLeft>0; if(c.invis) return nv?'<svg viewBox="0 0 200 230"><g fill="#4dff8a" opacity=".8">'+[[62,150,-14],[138,156,12]].map(h=>'<g transform="translate('+h[0]+' '+h[1]+') rotate('+h[2]+')"><ellipse cx="0" cy="10" rx="20" ry="23"/>'+[-18,-7,5,17].map((d,i)=>'<ellipse cx="'+d+'" cy="'+(-22-(i%3)*5)+'" rx="5.5" ry="15"/>').join('')+'<ellipse cx="'+(h[2]<0?28:-28)+'" cy="2" rx="6" ry="13" transform="rotate('+(h[2]<0?55:-55)+' '+(h[2]<0?28:-28)+' 2)"/></g>').join('')+'</g><path d="M52 190 q4 20 0 34 M150 196 q-3 16 1 30" stroke="#4dff8a" stroke-width="5" fill="none" opacity=".5"/></svg>':'<svg viewBox="0 0 200 230"></svg>'; return faceSVG(nv&&c.nvLook?{kind:'normal',look:c.nvLook}:c) }
+function nvTag(c){ const t=$('nvTag'), x=!c?'':c.invis?'Handprints on the counter: a customer she cannot see.':''; t.textContent=x; t.classList.toggle('on',!!x) }
+function nvHud(){ $('hNV').textContent=S.nvLeft>0?'After 3 AM':'' }
 function setNV(){ document.body.classList.toggle('nv',S.nvLeft>0); nvHud(); R3.nv();
   if(S.cust&&!$('cust').classList.contains('out')) $('cust').innerHTML=portrait(S.cust);
   S.seats.forEach((s,i)=>{ if(s.c) $('sit'+i).innerHTML=portrait(s.c) }); nvTag(LIVE.includes(S.phase)?S.cust:null) }
@@ -1984,11 +2022,11 @@ function hideBubble(){ $('bubble').classList.remove('on') }
 function leaveCounter(c){ $('cust').classList.add('out'); R3.leave(c) }
 new MutationObserver(()=>{ const b=$('bubble'); if(S.phase==='enter'||S.phase==='idle'||S.phase==='faint') return; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(gabT); gabT=setTimeout(speak,70) }).observe($('bubble'),{childList:true,characterData:true,subtree:true});
 
-function faint(){ if(S.phase==='over'||S.phase==='faint') return; const c=S.cust, n=S.queue.length, endM=S.ups.late?480:360, wakeM=endM-60, startM=Math.round(Math.max(0,S.idx-1)/n*endM);
+function faint(){ if(S.phase==='over'||S.phase==='faint') return; const c=S.cust, n=S.queue.length, endM=S.ups.late?600:480, wakeM=endM-60, startM=Math.round(Math.max(0,S.idx-1)/n*endM);
   S.phase='faint'; S.fainted=true; show('dining'); hideBubble(); nvTag(null); ['ans','talk','boxItem','knock'].forEach(id=>$(id).classList.remove('on'));
   document.body.classList.remove('blackout','scary','hot','haunt'); S.blackout=false;
   if(c){ if(c.paid){ S.money-=c.paid; S.nightEarn-=c.paid; c.paid=0; hud() } if(c.seat!=null) clearSeat(c.seat); else leaveCounter(c) } $('fpArm').innerHTML=''; S.seats.forEach((s,i)=>{ if(s.c) clearSeat(i) }); R3.jess(false);
-  const fmt=m=>{ const h=Math.floor(m/60); return (h===0?12:h)+':'+String(Math.floor(m%60)).padStart(2,'0')+' AM' }, from=Math.min(startM,wakeM), t0=performance.now();
+  const fmt=tfmt, from=Math.min(startM,wakeM), t0=performance.now();
   $('fNote').textContent='The bell over the door keeps ringing. Nobody answers it.'; $('ovFaint').classList.add('on'); sfx.out(); tone(60,3.4,'sine',.12);
   const iv=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/3600), m=from+(wakeM-from)*k; $('fClock').textContent=fmt(m); $('hClock').textContent=fmt(m);
     if(k<1) return; clearInterval(iv); $('fNote').textContent='Jessica opens her eyes on the kitchen floor.';
@@ -2057,13 +2095,13 @@ const NEWS=[
 ["Help-wanted flyers for Graveyard Pizza were taped to every lamppost in town overnight. Nobody saw who put them up."],
 ["A first-grader's drawing of \"the tall man who looks in our upstairs window\" has worried her parents. The family lives across the street from the pizzeria."],
 ["Delivery companies say they do not send drivers to Graveyard Pizza at night. Neighbors still report a man knocking at its back door with a parcel most nights."],
-["Neighbors say they can smell fresh pizza from Graveyard Pizza all day long, even though the shop stays locked and dark until midnight."],
+["Neighbors say they can smell fresh pizza from Graveyard Pizza all day long, even though the shop stays locked and dark until eleven at night."],
 ["City records show Graveyard Pizza has hired more than two hundred night-shift workers since it opened. None of them is listed as having quit.",2],
 ["Customers have complained about a man at Graveyard Pizza who smiled at them through their whole meal. Staff say nobody saw him come in or leave.",2],
 ["Reservoir officials cannot explain why the water level drops every night and is back to normal by morning.",2],
 ["A local man told police there is a long line of people outside Graveyard Pizza every night. Officers who went to look found the sidewalk empty.",3],
 ["City crews have scrubbed green stains off the brick walls on Mortimer Street four times this month. Each time, the stains were back by morning.",3],
-["An eye doctor has reported a pair of experimental night-vision glasses stolen from his office. He is asking whoever took them not to put them on.",3]];
+["A man was found walking Route 9 at dawn, telling drivers not to be inside the old pizzeria at three in the morning. He would not say why.",3]];
 function playNews(then){ const o=$('ovNews'), picks=NEWS.filter(n=>(n[1]||1)<=S.chapter).sort(()=>Math.random()-.5).slice(0,4).map(n=>n[0]); let i=0; S.news=picks;
   $('nwAnchor').innerHTML=faceSVG(ANCHOR); $('nwTick').textContent=picks.join('   ●   ')+'   ●   Old Town weather: fog. Again.';
   const done=()=>{ if(!o.classList.contains('on')) return; o.classList.remove('on'); then() };
@@ -2142,15 +2180,16 @@ function titleArt(){ let sd=11; const rr=()=>(sd=sd*16807%2147483647)/2147483647
   return '<svg viewBox="0 0 800 450">'+o+'</svg>' }
 
 /* ---------- flow ---------- */
+const tfmt=m=>{ const t=(23*60+Math.round(m))%1440, h=Math.floor(t/60); return (h%12===0?12:h%12)+':'+String(t%60).padStart(2,'0')+' '+(h<12?'AM':'PM') };
 function clock(){ if(S.wake){ $('hClock').textContent=S.wake; S.wake=null; return }
-  const m=Math.round((S.idx-1)/S.queue.length*(S.ups.late?480:360)), h=Math.floor(m/60);
-  $('hClock').textContent=(h===0?12:h)+':'+String(m%60).padStart(2,'0')+' AM' }
+  $('hClock').textContent=tfmt((S.idx-1)/S.queue.length*(S.ups.late?600:480)) }
 function nextCustomer(){ if(S.idx>=S.queue.length){endNight();return}
-  S.jukeAt=Math.random()<(S.ups.happy?.6:.28)?2+Math.random()*9:0; S.jukeC=0;
+  S.jukeAt=Math.random()<(S.ups.happy?.6:.28)?2+Math.random()*9:0; S.jukeC=0; S.ringAt=!S.ring&&(S.rings|0)<3&&Math.random()<.34?1.5+Math.random()*5:0; S.ringC=0;
   S.dwell=0;S.dScare=Math.random()<.3+S.del*.45;S.dAt=1.2+Math.random()*2.5;S.ovenMsg=false;document.querySelector('.scene').classList.remove('turned'); R3.chairs(false); hideBubble(); nvTag(null); R3.reg(); R3.reader();
   S.seats.forEach((s,i)=>{ if(!s.c||!s.done)return; if(s.c.kind==='normal'){ if(Math.random()<.35)clearSeat(i) } else if(--s.c.stay<0) clearSeat(i) });
   const lurk=S.seats.map((s,i)=>s.c&&s.done&&s.c.kind!=='normal'?i:-1).filter(i=>i>=0); while(lurk.length>1) clearSeat(lurk.shift());
   const c=S.cust=S.queue[S.idx++]; clock(); show('dining');
+  if(S.chapter>2&&!S.nvLeft&&(S.idx-1)/S.queue.length>=.5){ S.nvUnlocked=true; S.nvLeft=1; setNV(); setTimeout(()=>{ scareCut(3000); addFear(3,'3:00 AM. The walls begin to sweat, and there are footprints on the floor that were not there a minute ago.') },900) }
   if(c.kind==='normal'&&!c.back&&!c.ghost&&!c.invis&&!c.shaken&&lurk.length){ const P=SEEN[S.seats[lurk[0]].c.kind]; c.talk=P[(S.seenI=(S.seenI||0)+1)%P.length]; c.scaryTalk=true }
   document.body.classList.toggle('hot',c.kind!=='normal'); document.body.classList.toggle('scary',c.kind!=='normal'||lurk.length>0); if(c.kind!=='normal'){tone(55,1.4,'sawtooth',.08);tone(58,1.4,'square',.03)}
   $('door').classList.add('open'); setTimeout(()=>$('door').classList.remove('open'),900); sfx.ding();
@@ -2171,22 +2210,85 @@ function scareCut(ms){ if(S.cutOn||S.phase==='over'||S.phase==='faint') return; 
   setTimeout(()=>{ t.textContent=$('msg').textContent },60);
   setTimeout(()=>{ if(S.phase==='cook'||S.phase==='deliver'){ S.patience=S.pMax; $('pat').style.width='100%'; t.textContent='Their timer starts again. Hurry.' } },ms-750);
   setTimeout(()=>{ document.body.classList.remove('scut'); S.cutOn=false; if(!$('ovBook').classList.contains('on')) S.paused=false },ms) }
+/* photographs the dead carry, notes left by whoever worked here before, and what the phone says. None of them can be skipped. */
+function cine(o,done){ if(S.cutOn){ setTimeout(()=>cine(o,done),350); return } S.cutOn=true; S.paused=true; const el=$('cine'), t=$('cineT'), ms=o.ms||9000, txt=o.text||'', st=Math.max(1,Math.ceil(txt.length/(ms*.55/45))); let n=0;
+  el.className='on '+(o.cls||''); $('cineArt').innerHTML=o.art||''; t.textContent=''; const iv=setInterval(()=>{ n+=st; t.textContent=txt.slice(0,n); if(n>=txt.length) clearInterval(iv) },45); try{ if(o.snd) o.snd() }catch(e){}
+  setTimeout(()=>{ clearInterval(iv); el.className=''; S.cutOn=false; if(!$('ovBook').classList.contains('on')) S.paused=false; if(done) done() },ms) }
+function flashSVG(k){ const R=(x,y,w,h,f,e)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(e||'')+'/>', man=(x,y,h,f,hat)=>'<g fill="'+(f||'#15120e')+'"><ellipse cx="'+x+'" cy="'+(y-h*.86)+'" rx="'+h*.1+'" ry="'+h*.12+'"/><path d="M'+(x-h*.17)+' '+y+' L'+(x-h*.15)+' '+(y-h*.68)+' Q'+x+' '+(y-h*.78)+' '+(x+h*.15)+' '+(y-h*.68)+' L'+(x+h*.17)+' '+y+'Z"/>'+(hat?'<rect x="'+(x-h*.14)+'" y="'+(y-h*1.0)+'" width="'+h*.28+'" height="'+h*.035+'"/><rect x="'+(x-h*.08)+'" y="'+(y-h*1.1)+'" width="'+h*.16+'" height="'+h*.11+'"/>':'')+'</g>';
+  let o='<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">';
+  if(k===0){ o+=R(0,0,800,450,'#8a8272')+R(0,330,800,120,'#4a4438')+R(200,70,400,262,'#4a3a2e'); for(let y=80;y<330;y+=18) o+='<path d="M200 '+y+'H600" stroke="#2a2018" stroke-width="2"/>';
+    o+=R(190,60,420,20,'#2a2018')+R(222,92,356,44,'#efe8d8',' stroke="#1a1210" stroke-width="3"')+'<text x="400" y="124" text-anchor="middle" font-family="Impact,sans-serif" font-size="30" fill="#1a1210">GRAND OPENING 1931</text>'+R(282,190,150,84,'#e8dcb8',' stroke="#15120e" stroke-width="5"')+'<path d="M357 190V274M282 228H432" stroke="#15120e" stroke-width="3"/>'
+      +'<g fill="#15120e"><ellipse cx="322" cy="246" rx="9" ry="10"/><path d="M308 274 L311 258 Q322 252 333 258 L336 274Z"/><path d="M312 242 Q322 230 332 242Z"/><path d="M330 242 q9 2 7 14 q-3 -6 -7 -6Z"/></g>'+R(452,186,64,146,'#0d0a08')+man(484,332,128,'#1a1612')+R(470,262,28,60,'#d8d0bc')+'<ellipse cx="484" cy="222" rx="13" ry="15" fill="#2a2018"/>';
+    for(let r=0;r<3;r++) for(let i=0;i<13;i++){ const x=24+i*62+(r%2)*30, y=372+r*34; o+=man(x,y+70,96+r*8,'#12100c',(i+r)%3===0) } }
+  else if(k===1){ o+=R(0,0,800,450,'#1c1612'); for(let y=0;y<450;y+=30) for(let x=(y/30%2)*40-40;x<800;x+=80) o+=R(x+2,y+2,76,26,'#3a2e24');
+    o+='<path d="M210 450 V210 Q210 70 400 70 Q590 70 590 210 V450Z" fill="#0a0806" stroke="#5a4636" stroke-width="18"/><ellipse cx="400" cy="400" rx="150" ry="60" fill="#e8c890" opacity=".75"/><ellipse cx="400" cy="420" rx="90" ry="34" fill="#fff3c8"/>';
+    [[300,200,-.4],[352,150,.2],[430,170,-.1],[500,220,.5],[330,280,.3],[470,300,-.3],[400,240,0],[270,330,-.6],[530,340,.4]].forEach(p=>{ o+='<g transform="translate('+p[0]+' '+p[1]+') rotate('+(p[2]*57)+')" fill="#d8ccb0" opacity=".85"><ellipse cx="0" cy="8" rx="13" ry="15"/>'+[-12,-5,3,11].map((d,i)=>'<ellipse cx="'+d+'" cy="'+(-12-(i%3)*3)+'" rx="3.6" ry="10"/>').join('')+'<ellipse cx="18" cy="2" rx="4" ry="9" transform="rotate(50 18 2)"/></g>' });
+    o+='<ellipse cx="380" cy="372" rx="7" ry="4" fill="#0a0806"/><ellipse cx="420" cy="372" rx="7" ry="4" fill="#0a0806"/><path d="M90 440 q30 -40 60 0Z" fill="#e8e0cc"/>'+R(96,404,48,18,'#e8e0cc') }
+  else if(k===2){ o+=R(0,0,800,450,'#5a5042')+R(0,300,800,150,'#2a241c'); for(let x=0;x<800;x+=50) o+=R(x,0,2,300,'#000',' opacity=".12"');
+    [[150,330],[400,310],[650,330],[270,400],[530,400]].forEach((t,i)=>{ o+='<ellipse cx="'+t[0]+'" cy="'+t[1]+'" rx="92" ry="24" fill="#d8ccb0"/>'+R(t[0]-6,t[1],12,70,'#15120e'); [-58,0,58].forEach((d,j)=>{ if(i===3&&j===1) return; const x=t[0]+d, y=t[1]-14; o+=man(x,y+6,100,'#12100c')+'<circle cx="'+(x-4.5)+'" cy="'+(y-80)+'" r="2.6" fill="#fff"/><circle cx="'+(x+4.5)+'" cy="'+(y-80)+'" r="2.6" fill="#fff"/>' }) });
+    o+='<g fill="#3a2a1c" stroke="#15120e" stroke-width="3"><rect x="240" y="330" width="60" height="70"/><rect x="232" y="396" width="76" height="12"/></g>'; [120,400,680].forEach(x=>{ o+='<path d="M'+x+' 0V70" stroke="#15120e" stroke-width="3"/><path d="M'+(x-40)+' 100 L'+x+' 66 L'+(x+40)+' 100Z" fill="#15120e"/><ellipse cx="'+x+'" cy="104" rx="16" ry="6" fill="#fff3c8"/>' }) }
+  else if(k===3){ o+=R(0,0,800,450,'#6a6052')+R(0,340,800,110,'#3a3226')+R(180,40,440,46,'#efe8d8',' stroke="#1a1210" stroke-width="3"')+'<text x="400" y="74" text-anchor="middle" font-family="Impact,sans-serif" font-size="30" fill="#1a1210">OUR NIGHT STAFF</text>';
+    for(let i=0;i<6;i++){ const x=110+i*116; o+=man(x,410,250,'#1a1612')+R(x-24,250,48,130,'#e0d8c4')+'<text x="'+x+'" y="290" text-anchor="middle" font-family="Impact,sans-serif" font-size="11" fill="#1a1210">JESSICA</text>';
+      if(i<5) o+='<g stroke="#e8e0cc" stroke-width="2.5" fill="none" opacity=".9">'+[0,1,2,3,4,5,6].map(q=>'<path d="M'+(x-26+q*3)+' '+(172+q*7)+' l'+(52-q*5)+' '+(q%2?-18:14)+'"/>').join('')+'</g>';
+      else o+='<path d="M'+(x-24)+' 186 Q'+x+' 160 '+(x+24)+' 186Z" fill="#12100c"/><path d="M'+(x-30)+' 200 q-8 30 4 50M'+(x+30)+' 200 q8 30 -4 50" stroke="#12100c" stroke-width="9" fill="none"/><ellipse cx="'+x+'" cy="198" rx="19" ry="22" fill="#d8ccb0"/><circle cx="'+(x-7)+'" cy="196" r="2.6" fill="#12100c"/><circle cx="'+(x+7)+'" cy="196" r="2.6" fill="#12100c"/><path d="M'+(x-6)+' 208 q6 3 12 0" stroke="#12100c" stroke-width="2" fill="none"/>' } }
+  else if(k===4){ o+=R(0,0,800,450,'#15131c')+'<circle cx="640" cy="70" r="30" fill="#d8d4c0"/>'+R(0,300,800,150,'#26232a')+R(0,170,800,130,'#1c1a22'); [60,200,340,480,620,760].forEach(x=>{ o+='<path d="M'+x+' 300 l-30 150" stroke="#4a4650" stroke-width="3"/>' });
+    o+=R(196,60,8,250,'#0a0a0e')+'<path d="M200 60 H250 V72 H200Z" fill="#0a0a0e"/><path d="M250 74 L150 330 H380Z" fill="#e8dca0" opacity=".28"/><ellipse cx="265" cy="330" rx="118" ry="20" fill="#e8dca0" opacity=".3"/>'
+      +'<g fill="#050406"><ellipse cx="262" cy="118" rx="13" ry="20"/><rect x="244" y="96" width="36" height="6"/><rect x="250" y="62" width="24" height="36"/><path d="M246 140 Q262 132 278 140 L284 322 H240Z"/><path d="M246 150 q-22 80 -14 176 M278 150 q24 80 16 170" stroke="#050406" stroke-width="7" fill="none"/></g><circle cx="257" cy="116" r="2" fill="#fff"/><circle cx="267" cy="116" r="2" fill="#fff"/>'
+      +'<path d="M250 330 L560 372 L600 356 L290 322Z" fill="#000" opacity=".6"/>'+man(590,372,70,'#0c0a10')+'<path d="M580 304 Q590 294 600 304Z" fill="#0c0a10"/>'
+      +'<path d="M640 400 V372 q4 -12 20 -14 l30 -4 l14 -22 h60 q12 0 16 14 l6 22 h14 v32Z" fill="#0e0c12"/><circle cx="672" cy="402" r="14" fill="#050406"/><circle cx="772" cy="402" r="14" fill="#050406"/>' }
+  else { o+=R(0,0,800,450,'#aab4b8'); for(let x=0;x<800;x+=100) o+=R(x,0,3,450,'#5a6468',' opacity=".5"');
+    for(let r=0;r<8;r++) for(let i=0;i<13;i++){ const x=28+i*60+(r%2)*8, y=30+r*50; o+='<g stroke="#1c2226" stroke-width="3" stroke-linecap="round">'+[0,1,2,3].map(q=>'<path d="M'+(x+q*8)+' '+y+' l'+((q%2)*2-1)+' 30"/>').join('')+'<path d="M'+(x-5)+' '+(y+22)+' L'+(x+32)+' '+(y+6)+'"/></g>' }
+    o+='<path d="M560 450 Q566 380 610 350 Q640 334 676 344 L690 368 Q664 372 648 392 L640 450Z" fill="#e0d2c0" stroke="#1c2226" stroke-width="3"/><path d="M676 344 L716 322" stroke="#3a3f44" stroke-width="6" stroke-linecap="round"/><circle cx="630" cy="398" r="7" fill="none" stroke="#c9a84a" stroke-width="4"/><path d="M0 0 H800 V60 Q400 20 0 60Z" fill="#fff" opacity=".35"/>' }
+  return o+'</svg>' }
+const FLASH=["Opening day, 1931. Everyone in the photograph is looking at the man in the doorway. He is the only one not looking at the camera. In the window behind him there is a girl in a red cap.",
+ "The first oven. They say the first night cook climbed inside to mend the flue. The handprints are on the inside of the door. In the photograph they are still warm. Something in the fire is looking out.",
+ "The first customers. Nobody is eating. Nobody has blinked. One chair is empty. \"That is where I sat,\" the ghost says. \"That is where I am sitting.\"",
+ "The night staff, the first year. Somebody has scratched every face out with a nail. All but one. Every apron has the same name stitched on it.",
+ "The lot, the first winter. The tall shape under the lamp is in every photograph taken here after dark. In each one it is closer. In this one its shadow has reached her feet.",
+ "The cold room. Three hundred marks, then three thousand. The hand making them is small. It is wearing the ring Jessica put on this morning."];
+const FNOTES=[['Folded inside the cheese tub lid',"If you are reading this you are the new one. Count the chairs before you count the till. If there are sixteen, do not turn around."],['Taped under the prep table',"It learns your name on the third night. After that it only has to say it once."],['Behind the oven dial',"Do not answer when the oven asks if it is hot enough."],
+ ['Inside the napkin dispenser',"Table by the door. He comes every night. He died in the lot in 1931. Do not tell him."],['In the pocket of the spare apron',"I have worked one night here four hundred times. Whoever finds this: is it still the same week?"],['Stuck to the freezer door',"The tall one is not a customer and he is not a delivery man. He is who signs the cheques."],
+ ['Under the till tray',"They pay in coins from the year they died. Check the dates. Then stop checking."],['Written inside a pizza box lid',"HELP WANTED is not a notice. It is what the last one was screaming."],['On the back of an order ticket',"The day manager's handwriting is your handwriting. Hold this up to the next note he leaves you."],
+ ['Wedged in the peel handle',"When the phone rings and nobody speaks, that is the one before you, trying to remember how."],['Under the sauce ladle',"Do not eat the food. I did, my first night. I have not been hungry since. I have not been anything since."],['Between two menus',"If you ever see a girl in a red cap in the window from outside, do not go in. That is the rule I wish somebody had left for me."]];
+function playFlash(i,done){ cine({cls:'photo',art:flashSVG(i),text:FLASH[i],ms:10500,snd:()=>{ for(let k=0;k<14;k++) tone(1900,.012,'square',.02,k*.7); tone(52,10,'sawtooth',.05); tone(55,10,'sine',.07); setTimeout(()=>{ sfx.sting(); tone(880,.9,'sawtooth',.03) },4200) }},()=>{ addFear(8,'She hands the photograph back. Her fingers have gone numb.'); if(done) done() }) }
+function foundNote(){ const n=drawBag('bagFN',FNOTES); cine({cls:'note',art:'<div class="fn"><small>'+n[0]+'</small>'+n[1]+'</div>',text:'A note, in handwriting she almost recognises.',ms:7500,snd:()=>{ tone(300,.05,'triangle',.04); tone(58,6,'sine',.05) }},()=>addFear(3,'She puts the note in her apron pocket. Back to work.')) }
+/* the telephone on the counter */
+const PHONE='<svg viewBox="0 0 120 120"><rect x="18" y="62" width="84" height="40" rx="8" fill="#15151a" stroke="#3a3a44" stroke-width="3"/><circle cx="60" cy="82" r="14" fill="#e6dfc8" stroke="#3a3a44" stroke-width="3"/><circle cx="60" cy="82" r="5" fill="#15151a"/><path d="M14 52 Q14 30 34 30 H86 Q106 30 106 52 V58 H86 V48 H34 V58 H14Z" fill="#15151a" stroke="#3a3a44" stroke-width="3"/></svg>';
+const MGRCALL=['"Jessica. Good, you answer. Some of them stop answering. Keep the back door locked tonight."','"It is the day manager. I only wanted to know the line still works at night. Carry on."','"Jessica. If a tall customer orders the usual: sauce, no cheese, olives, baked twice. Goodbye."'];
+const STUCK=['"You have picked up this phone before. You will pick it up again. There is no night after this one, Jessica."','"Still there? You were there when I called yesterday. You said the same thing. Nothing."','"Do not bother with the front door at seven. It opens onto eleven."','"Jessica. It is Jessica. Listen to me. Do not come in tomorrow. Do not... You already have."'];
+const WEIRD=[['Breathing. Then the dial tone. Then the breathing again, from somewhere behind the counter.',null],['A voice orders a pizza for a house on Mortimer Street. That house burned down in 1931.',null],
+ ['Nobody speaks. Then every light in the shop goes out at once.',()=>{ R3.dark(3800); sfx.out() }],['A chair scrapes on the other end of the line. Then every chair in the dining room does the same.',()=>{ R3.chairs(true); setTimeout(()=>R3.chairs(false),4500) }],
+ ['Music. The tune the jukebox plays. A second later the jukebox starts.',()=>jukePlay(false)],['Three knocks come down the line. Then three knocks on the front door.',()=>{ sfx.knock(); R3.figure(3800) }],['Static. Then the television on the wall is showing the inside of this shop, from above.',()=>R3.tv('PICK UP',2800)]];
+function ringBell(){ for(let i=0;i<10;i++) tone(i%2?1320:1580,.05,'square',.04,i*.055) }
+function phoneRing(){ S.rings=(S.rings|0)+1; S.ring={t:9,mgr:Math.random()<.3,n:0}; R3.phone(true); $('ring').classList.add('on'); ringBell(); say('The phone on the counter is ringing.') }
+function phoneStop(ans){ const r=S.ring; if(!r) return; S.ring=null; R3.phone(false); $('ring').classList.remove('on'); if(!ans){ if(r.mgr) S.phoneMissed=true; say('The phone stops ringing.') } }
+$('bPhone').onclick=()=>{ const r=S.ring; if(!r||S.paused) return; phoneStop(true); const art=w=>'<div class="pc">'+PHONE+w+'</div>';
+  if(r.mgr){ S.phoneMgr=true; const l=pick(MGRCALL); cine({cls:'call',art:art('The day manager'),text:l,ms:6500,snd:()=>gab(l,{p:88,r:.14,w:'sawtooth',g:.11,slow:1.25,fm:.9},.4)},()=>say('The day manager hangs up without saying goodbye.')) }
+  else if(Math.random()<.42){ const l=pick(STUCK); cine({cls:'call',art:art('No number'),text:l,ms:7800,snd:()=>{ gab(l,{p:42,r:.1,w:'sawtooth',g:.17,slow:2.3,fm:.72},.5); try{ if(window.speechSynthesis&&!S.muted){ const u=new SpeechSynthesisUtterance(l.replace(/"/g,'')); u.pitch=.05; u.rate=.6; u.volume=.5; speechSynthesis.cancel(); speechSynthesis.speak(u) } }catch(e){} }},()=>addFear(10,'The line goes dead. The receiver is as cold as the freezer door.')) }
+  else { const w=pick(WEIRD); cine({cls:'call',art:art('No number'),text:w[0],ms:6200,snd:()=>{ tone(60,5.5,'sine',.06); for(let k=0;k<5;k++) tone(180+Math.random()*40,.5,'sine',.02,k*1.1) }},()=>{ if(w[1]) w[1](); addFear(5,'She hangs up. Her hand will not stop shaking.') }) } };
+/* closing-time scares in the dining room */
+function closeScare(){ const k=pick(['ghost','knock','dark','chairs','juke','whisper'].filter(x=>x!==S.clLast)); S.clLast=k; S.clN=(S.clN|0)+1; scareCut(3000);
+  if(k==='ghost'){ R3.apparition(5600); addFear(6,'Somebody is sitting at one of the tables. The shop is locked. When she looks straight at them, the chair is empty.') }
+  else if(k==='knock'){ sfx.knock(); R3.figure(4200); addFear(6,'Three knocks on the front door. The sign says closed. The shape outside does not go away.') }
+  else if(k==='dark'){ R3.dark(4200); sfx.out(); addFear(7,'Every light in the shop goes out. In the dark, something drags a chair across the floor.') }
+  else if(k==='chairs'){ R3.chairs(true); setTimeout(()=>R3.chairs(false),5200); addFear(5,'Every chair she just pushed in has turned to face her.') }
+  else if(k==='juke'){ jukePlay(false); addFear(4,'The jukebox lights up and plays. She unplugged it ten minutes ago.') }
+  else { whisperIn(document.querySelector('.scene')); addFear(5,'Somebody says her name from the kitchen. The kitchen is empty. She can see all of it from here.') } }
 function halluc(){ const k=rnd(6); scareCut(2300); if(k===5) R3.tv(pick(['WAKE UP','JESSICA','AGAIN','STILL HERE']),1800); addFear(2+Math.round(S.del*3),pick(DELM));
-  if(k===0){ const h=$('hClock'), t=h.textContent; h.textContent='12:00 AM'; setTimeout(()=>{ if(h.textContent==='12:00 AM') h.textContent=t },1600) }
+  if(k===0){ const h=$('hClock'), t=h.textContent; h.textContent='11:00 PM'; setTimeout(()=>{ if(h.textContent==='11:00 PM') h.textContent=t },1600) }
   else if(k===1){ $('hCh').textContent='1'; $('hNight').textContent='1'; setTimeout(hud,1500) }
   else if(k===2) R3.figure(700);
   else if(k===3&&S.phase!=='cook'){ R3.chairs(true); setTimeout(()=>R3.chairs(false),1400) }
   else if(k===4){ const f=$('flick'); if(f){ f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setTimeout(()=>f.classList.remove('on'),500) } } }
 function startNight(){ document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on')); Clean.abort();
-  S.jukeTold=false; S.del=((S.chapter-1)*5+S.night-1)/49; document.body.style.setProperty('--del',S.del.toFixed(2)); S.fear=Math.max(S.fear,Math.round(S.del*22)); S.truck=S.night===(S.chapter%2?3:4);
+  S.jukeTold=false; S.rings=0; S.ring=null; S.phoneMissed=false; S.phoneMgr=false; S.clN=0; S.clT=0; S.clAt=12+Math.random()*10; $('ring').classList.remove('on'); S.noteAt=S.chapter>=2&&S.chapter<=9&&Math.random()<.75?2+rnd(7):0; S.del=((S.chapter-1)*5+S.night-1)/49; document.body.style.setProperty('--del',S.del.toFixed(2)); S.fear=Math.max(S.fear,Math.round(S.del*22)); S.truck=S.night===(S.chapter%2?3:4);
   R3.reset(); [0,1,2,3,4].forEach(clearSeat); S.queue=buildQueue(S.night);S.idx=0;S.nightEarn=0;S.stat={p:0,w:0,k:0};S.jar=[];R3.jar();$('payView').classList.remove('on');$('fpArm').innerHTML='';S.pMax=[75,70,65,62,58][S.night-1]*(S.ups.happy?1.4:1);S.phase='idle';S.wake=null;hud();
-  S.nvLeft=S.nvOwn?600:0; if(S.nvOwn){S.nvOwn=0;save()} setNV(); hideBubble();
+  S.nvLeft=0; setNV(); hideBubble();
   show('dining');$('cust').classList.add('out');$('boxItem').classList.remove('on');$('ans').classList.remove('on');$('talk').classList.remove('on');$('todo').classList.remove('on');
-  if(S.nvLeft>0) say('Jessica puts on the night-vision glasses. Ten minutes.');
   setTimeout(nextCustomer,700) }
 function endNight(){ S.phase='idle'; hideBubble(); nvTag(null);
-  S.last={p:S.stat.p,w:S.stat.w,k:S.stat.k,earn:S.nightEarn,faint:S.fainted,chore:false,task:S.task?S.task[1]:null}; S.fainted=false;
-  const cb=$('bChore'); cb.disabled=false; cb.style.display=S.task&&!R3.ok?'':'none'; cb.textContent=S.task?'Before leaving: '+S.task[0].toLowerCase():''; const T=S.ups.late?'8:00 AM':'6:00 AM'; $('hClock').textContent=T; document.body.classList.remove('scary','hot','haunt');
+  S.last={p:S.stat.p,w:S.stat.w,k:S.stat.k,earn:S.nightEarn,faint:S.fainted,chore:false,task:S.task?S.task[1]:null,missed:!!S.phoneMissed,answered:!!S.phoneMgr}; S.fainted=false; phoneStop(true);
+  const cb=$('bChore'); cb.disabled=false; cb.style.display=S.task&&!R3.ok?'':'none'; cb.textContent=S.task?'Before leaving: '+S.task[0].toLowerCase():''; const T=S.ups.late?'9:00 AM':'7:00 AM'; $('hClock').textContent=T; document.body.classList.remove('scary','hot','haunt');
   const made='Jessica made '+fm(S.nightEarn)+' tonight after ingredients and refunds. The till holds '+fm(S.money)+'. ';
   if(S.night>=5&&S.chapter===1){ $('endH').textContent=T+'. Chapter 1 is over.';
     $('endP').innerHTML=made+'She survived the week.<br><br>A new menu is taped to the register for Monday: <i>sausage, onions, pineapple.</i> Under it, in the same handwriting: <i>"Word is getting around about you, Jessica. Expect new faces. Some of them will not be faces."</i>';
@@ -2205,7 +2307,7 @@ function startClosing(){ S.phase='close'; show('dining'); hideBubble(); $('ans')
   $('todo').classList.add('on');  R3.startClose(!(S.chapter===1&&S.night===1)&&Math.random()<.5,closeEvent,{stock:(()=>{ const u=[...new Set(S.queue.reduce((a,c)=>a.concat(c.req&&c.req.tops||[]),[]))].sort(()=>Math.random()-.5).slice(0,3); return u.length?u:['pep'] })(),truck:S.truck}); todo();
   say('Closing time. Jessica walks round the counter to the supply corner. After that, move her with the arrow keys or W A S D, tap the floor where she should go, or drag on the scene to steer. Walk up to a mess to clean it.') }
 function todo(){ const i=R3.closeInfo(), L=[['Walk to the supply corner for the spray bottle and rag',i.stage>0],['Wipe the tables '+i.tables+'/5',i.tables>=5],['Swap for the broom and sweep up the crumbs '+i.sweep+'/4',i.sweep>=4],
-    ['Swap for the mop and mop the spills '+i.floor+'/4',i.floor>=4],['Take the trash bags and pick up the trash '+i.trash+'/3',i.trash>=3],['Carry the bags through the kitchen door',i.stage>8],['Stock the prep table from the freezer '+i.stock[0]+'/'+i.stock[1],i.stage>9]].concat(i.dl?[['Unload the delivery truck into the freezer '+i.dl[0]+'/4',i.stage>10]]:[],[['Take the bags out the back door',i.stage>11],['Drop the bags in the dumpster out back',i.stage>12],['Get back inside and lock the door',false]]);
+    ['Swap for the mop and mop the spills '+i.floor+'/4',i.floor>=4],['Take the trash bags and pick up the trash '+i.trash+'/3',i.trash>=3],['Carry the bags through the kitchen door',i.stage>8]].concat(i.fz?[['Wait for him to leave the freezer: '+i.fz+' seconds',false]]:[],[['Stock the prep table from the freezer '+i.stock[0]+'/'+i.stock[1],i.stage>9]],i.dl?[['Unload the delivery truck into the freezer '+i.dl[0]+'/4',i.stage>10]]:[],[['Take the bags out the back door',i.stage>11],['Drop the bags in the dumpster out back',i.stage>12],['Get back inside and lock the door',false]]);
   $('todo').innerHTML='<b>Closing duties</b>'+L.map(x=>'<span class="'+(x[1]?'ok':'')+'">'+(x[1]?'✓ ':'○ ')+x[0]+'</span>').join('') }
 /* closing duties up close, through Jessica's eyes: spray and wipe a table, sweep crumbs into the dustpan, mop a spill */
 const Clean=(()=>{ const el=$('clean'), cv=$('clCv'), g=cv.getContext('2d'), aR=$('clR'), aL=$('clL'), tip=$('clTip'), bar=$('clBar').firstChild, sm=document.createElement('canvas'); sm.width=48; sm.height=28; const sg=sm.getContext('2d',{willReadFrequently:true});
