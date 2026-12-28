@@ -13,12 +13,15 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 - **Make the pizza:** pick a pan and hold down on the dough until it says ENOUGH. Drag the pizza to the oven, then to the cutting board, then into the box, and pull the lid down. It is cut into eight by itself. If the customer wants a different number, roll the cutter across it. For well done, turn the oven dial to bake it again. For raw, drag it past the oven into the box. An order can have up to two pizzas.
 - **Pour the drinks:** drag a cup under a spout, hold PUSH, drag a lid onto it, then drag the cup into the carrier. An order can have up to four.
 - **Serve:** look for the exclamation point. Walk the order over to customers at a table. Click or tap customers waiting at the counter.
-- **Answer the phone** when it rings.
+- **Answer the phone** when it rings. It might be the day manager, and he does not like being ignored.
 - **Read the news:** click or tap the TV in the dining room.
+- **Items:** press I (or tap Items) to see everything Jessica has collected at work. Left click an item to look at it, and press I or Escape to close.
+- **Dread:** scary things raise it, and it is slow to go away. The higher it is, the more her hands shake.
 - **Close up:** wipe, sweep, mop, take out the trash and restock before you clock out.
 - **After work:** drive home, eat, brush her teeth, then walk to the bed and click it to sleep.
+- **Pay the rent:** save the money you make. She is behind.
 
-Tips fill the jar on the counter. Money earned each night pays for upgrades. The story runs ten chapters of five nights each.
+Tips fill the jar on the counter. The story runs ten chapters of five nights each.
 
 ## Files
 
