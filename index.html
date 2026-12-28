@@ -2207,13 +2207,17 @@ function arrive(c){ if(S.cust!==c||S.phase!=='enter')return; const nv=S.nvLeft>0
   const ev=['oven','whisper']; if(S.night>=2||S.chapter>1)ev.push('knock'); if(S.night>=3||S.chapter>1)ev.push('dark');
   S.evType=Math.random()<.4+S.night*.06+S.del*.3?pick(ev):null; S.evAt=5+rnd(10); }
 function scareCut(ms){ if(S.cutOn||S.phase==='over'||S.phase==='faint') return; S.cutOn=true; S.paused=true; ms=ms||2800; const t=$('scutT'); t.textContent=''; document.body.classList.add('scut'); tone(46,ms/1000,'sawtooth',.05); tone(49,ms/1000,'sine',.06);
-  setTimeout(()=>{ t.textContent=$('msg').textContent },60);
-  setTimeout(()=>{ if(S.phase==='cook'||S.phase==='deliver'){ S.patience=S.pMax; $('pat').style.width='100%'; t.textContent='Their timer starts again. Hurry.' } },ms-750);
-  setTimeout(()=>{ document.body.classList.remove('scut'); S.cutOn=false; if(!$('ovBook').classList.contains('on')) S.paused=false },ms) }
+  /* long enough to read whatever just happened */
+  setTimeout(()=>{ const x=$('msg').textContent; t.textContent=x; const d=Math.min(8000,Math.max(ms,1500+x.length*36))-60;
+    setTimeout(()=>{ if(S.phase==='cook'||S.phase==='deliver'){ S.patience=S.pMax; $('pat').style.width='100%'; t.textContent='Their timer starts again. Hurry.' } },d-800);
+    setTimeout(()=>{ document.body.classList.remove('scut'); S.cutOn=false; if(!$('ovBook').classList.contains('on')) S.paused=false },d) },60) }
 /* photographs the dead carry, notes left by whoever worked here before, and what the phone says. None of them can be skipped. */
-function cine(o,done){ if(S.cutOn){ setTimeout(()=>cine(o,done),350); return } S.cutOn=true; S.paused=true; const el=$('cine'), t=$('cineT'), ms=o.ms||9000, txt=o.text||'', st=Math.max(1,Math.ceil(txt.length/(ms*.55/45))); let n=0;
-  el.className='on '+(o.cls||''); $('cineArt').innerHTML=o.art||''; t.textContent=''; const iv=setInterval(()=>{ n+=st; t.textContent=txt.slice(0,n); if(n>=txt.length) clearInterval(iv) },45); try{ if(o.snd) o.snd() }catch(e){}
-  setTimeout(()=>{ clearInterval(iv); el.className=''; S.cutOn=false; if(!$('ovBook').classList.contains('on')) S.paused=false; if(done) done() },ms) }
+function cine(o,done){ if(S.cutOn){ setTimeout(()=>cine(o,done),350); return } S.cutOn=true; S.paused=true; const el=$('cine'), t=$('cineT'), txt=o.text||'', per=26, t0=performance.now(), min=o.ms||9000, hold=1700+txt.length*34; let full=0;
+  el.className='on '+(o.cls||''); $('cineArt').innerHTML=o.art||''; t.textContent=''; try{ if(o.snd) o.snd() }catch(e){}
+  /* the scene never ends before every word is on screen and there has been time to read it (and, on a call, before the voice has finished) */
+  const iv=setInterval(()=>{ const now=performance.now(), e=now-t0, n=Math.min(txt.length,Math.floor(e/per)); if(t.textContent.length!==n) t.textContent=txt.slice(0,n); if(n>=txt.length&&!full) full=now;
+    if(!full||e<min||now-full<hold) return; let busy=false; try{ busy=!!(o.busy&&o.busy()) }catch(x){} if(busy&&now-full<hold+9000) return;
+    clearInterval(iv); el.className=''; S.cutOn=false; if(!$('ovBook').classList.contains('on')) S.paused=false; if(done) done() },60) }
 function flashSVG(k){ const R=(x,y,w,h,f,e)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(e||'')+'/>', man=(x,y,h,f,hat)=>'<g fill="'+(f||'#15120e')+'"><ellipse cx="'+x+'" cy="'+(y-h*.86)+'" rx="'+h*.1+'" ry="'+h*.12+'"/><path d="M'+(x-h*.17)+' '+y+' L'+(x-h*.15)+' '+(y-h*.68)+' Q'+x+' '+(y-h*.78)+' '+(x+h*.15)+' '+(y-h*.68)+' L'+(x+h*.17)+' '+y+'Z"/>'+(hat?'<rect x="'+(x-h*.14)+'" y="'+(y-h*1.0)+'" width="'+h*.28+'" height="'+h*.035+'"/><rect x="'+(x-h*.08)+'" y="'+(y-h*1.1)+'" width="'+h*.16+'" height="'+h*.11+'"/>':'')+'</g>';
   let o='<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">';
   if(k===0){ o+=R(0,0,800,450,'#8a8272')+R(0,330,800,120,'#4a4438')+R(200,70,400,262,'#4a3a2e'); for(let y=80;y<330;y+=18) o+='<path d="M200 '+y+'H600" stroke="#2a2018" stroke-width="2"/>';
@@ -2264,7 +2268,7 @@ function phoneRing(){ S.rings=(S.rings|0)+1; S.ring={t:9,mgr:Math.random()<.3,n:
 function phoneStop(ans){ const r=S.ring; if(!r) return; S.ring=null; R3.phone(false); $('ring').classList.remove('on'); if(!ans){ if(r.mgr) S.phoneMissed=true; say('The phone stops ringing.') } }
 $('bPhone').onclick=()=>{ const r=S.ring; if(!r||S.paused) return; phoneStop(true); const art=w=>'<div class="pc">'+PHONE+w+'</div>';
   if(r.mgr){ S.phoneMgr=true; const l=pick(MGRCALL); cine({cls:'call',art:art('The day manager'),text:l,ms:6500,snd:()=>gab(l,{p:88,r:.14,w:'sawtooth',g:.11,slow:1.25,fm:.9},.4)},()=>say('The day manager hangs up without saying goodbye.')) }
-  else if(Math.random()<.42){ const l=pick(STUCK); cine({cls:'call',art:art('No number'),text:l,ms:7800,snd:()=>{ gab(l,{p:42,r:.1,w:'sawtooth',g:.17,slow:2.3,fm:.72},.5); try{ if(window.speechSynthesis&&!S.muted){ const u=new SpeechSynthesisUtterance(l.replace(/"/g,'')); u.pitch=.05; u.rate=.6; u.volume=.5; speechSynthesis.cancel(); speechSynthesis.speak(u) } }catch(e){} }},()=>addFear(10,'The line goes dead. The receiver is as cold as the freezer door.')) }
+  else if(Math.random()<.42){ const l=pick(STUCK); cine({cls:'call',art:art('No number'),text:l,ms:7800,snd:()=>{ gab(l,{p:42,r:.1,w:'sawtooth',g:.17,slow:2.3,fm:.72},.5); try{ if(window.speechSynthesis&&!S.muted){ const u=new SpeechSynthesisUtterance(l.replace(/"/g,'')); u.pitch=.05; u.rate=.6; u.volume=.5; speechSynthesis.cancel(); speechSynthesis.speak(u) } }catch(e){} },busy:()=>!S.muted&&window.speechSynthesis&&speechSynthesis.speaking},()=>addFear(10,'The line goes dead. The receiver is as cold as the freezer door.')) }
   else { const w=pick(WEIRD); cine({cls:'call',art:art('No number'),text:w[0],ms:6200,snd:()=>{ tone(60,5.5,'sine',.06); for(let k=0;k<5;k++) tone(180+Math.random()*40,.5,'sine',.02,k*1.1) }},()=>{ if(w[1]) w[1](); addFear(5,'She hangs up. Her hand will not stop shaking.') }) } };
 /* closing-time scares in the dining room */
 function closeScare(){ const k=pick(['ghost','knock','dark','chairs','juke','whisper'].filter(x=>x!==S.clLast)); S.clLast=k; S.clN=(S.clN|0)+1; scareCut(3000);
