@@ -6,7 +6,7 @@ A third-person 3D horror pizza shop game that runs in the browser. You play Jess
 
 Open `index.html` in a browser. No build step or server is needed. It is designed for computers and tablets, and also runs on phones.
 
-- **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks round and scrolling zooms, or click where Jessica should go. On a touch screen the left side steers, the right side looks, two fingers zoom and a tap walks. Game controllers are supported.
+- **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks round and scrolling zooms, or click where Jessica should go. On a touch screen the left side steers, the right side looks, two fingers zoom and a tap walks. There is basic game controller support, not yet tested on real hardware.
 - **Start of shift:** she drives into the lot, walks through to the kitchen and clocks in. The code is on the machine: 1 1 1 1. Then she ties on her apron.
 - **Out front:** customers walk into the dining room. When one reaches the counter you see them through Jessica's eyes. Talk, listen to the order, then answer Yes! or What? You can ask What? twice; the third time they walk out. They pay at the register (cash, card or old coins) before she goes to the kitchen.
 - **In the kitchen:** pick a tub and hold the button down on the dough. Sauce pours, cheese shakes down and toppings drop for as long as you hold. Too little or too much of anything upsets the customer, and each topping wants 12 pieces. Drag the pizza to the oven, cut it on the cutting board if they asked for a certain number of slices, then drag it to a box.
