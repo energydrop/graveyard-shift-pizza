@@ -7,6 +7,8 @@ const SELFTEST = process.argv.includes('--selftest');
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'steam.json'), 'utf8'));
 let win = null, steam = null, steamTimer = null;
 
+// always the same folder, so Steam Cloud can find it
+if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'GraveyardShiftPizza'));
 if (!app.requestSingleInstanceLock()) app.quit();
 
 // ---------- Steam ----------
