@@ -1,0 +1,34 @@
+{
+  "name": "graveyard-shift-pizza",
+  "productName": "Graveyard Shift Pizza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A story horror game about working nights at a very old pizzeria.",
+  "author": "Graveyard Shift Pizza",
+  "main": "main.js",
+  "scripts": {
+    "bundle": "npm --prefix ../tools install && node ../tools/bundle.mjs steam/app/index.html",
+    "start": "npm run bundle && electron .",
+    "test": "electron . --selftest",
+    "build:win": "npm run bundle && electron-builder --win dir",
+    "build:mac": "npm run bundle && electron-builder --mac dir",
+    "build:linux": "npm run bundle && electron-builder --linux dir"
+  },
+  "dependencies": {
+    "steamworks.js": "0.4.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.graveyardshiftpizza.game",
+    "productName": "Graveyard Shift Pizza",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "steam.json", "app/**/*", "package.json"],
+    "asarUnpack": ["node_modules/steamworks.js/**/*"],
+    "win": { "icon": "build/icon.ico", "target": "dir" },
+    "mac": { "icon": "build/icon.icns", "target": "dir", "category": "public.app-category.games", "hardenedRuntime": true, "gatekeeperAssess": false, "entitlements": "build/entitlements.mac.plist", "entitlementsInherit": "build/entitlements.mac.plist" },
+    "linux": { "icon": "build/icon.png", "target": "dir", "category": "Game", "executableName": "graveyard-shift-pizza" }
+  }
+}
