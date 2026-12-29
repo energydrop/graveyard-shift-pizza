@@ -21,7 +21,7 @@ jobs:
         run: xcodebuild -project ios/GraveyardShift.xcodeproj -scheme GraveyardShift -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
       - name: Open it on a simulated iPhone and iPad
         run: |
-          mkdir -p shots
+          mkdir -p shots; python3 -m venv /tmp/v; /tmp/v/bin/pip -q install pillow
           for KIND in iPhone iPad; do
             ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('$KIND')))")
             xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
@@ -29,9 +29,11 @@ jobs:
             xcrun simctl launch "$ID" com.graveyardshiftpizza.game
             sleep 40; xcrun simctl io "$ID" screenshot "shots/$KIND.png"
             xcrun simctl spawn "$ID" launchctl list | grep graveyardshift || (echo "The game is not running any more"; exit 1)
+            /tmp/v/bin/python tools/check_screen.py "shots/$KIND.png" || (echo "The screen is empty"; exit 1)
             xcrun simctl shutdown "$ID"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: ios-simulator-pictures, path: shots }
   steam:
     strategy:

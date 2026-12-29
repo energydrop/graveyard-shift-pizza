@@ -27,6 +27,14 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 
 The story runs ten chapters of five nights each. There are three endings. What Jessica says to people over the ten weeks changes who is there at the end and what happens to them.
 
+## Menu and settings
+
+Press Escape (or tap Menu) to pause. You can change the volume, text size, brightness, picture quality and look speed, make lines wait until you press something, turn down the flashing and shaking, and have fewer jump scares or none.
+
+## Controllers
+
+Plug in an Xbox or PlayStation style controller and press A. The left stick walks, the right stick looks, A uses things, Y opens Items and Start pauses. In the kitchen the left stick moves a pointer, and holding A grabs.
+
 ## Saving
 
 The game saves after every customer. "Continue" goes back to the customer you were on, and so does "Try again" after a bad night. After an ending you can go back to the last choice and give a different answer.
@@ -34,8 +42,12 @@ The game saves after every customer. "Continue" goes back to the customer you we
 ## Files
 
 - `index.html`: the whole game (markup, styles and script in one file).
+- `steam/`: the Windows, Mac and Linux program for Steam, with its store page and pictures. Start with `steam/README.md`.
+- `ios/`: the iPhone and iPad app, with its store page and pictures. Start with `ios/README.md`.
+- `tools/`: makes the copy of the game that works without an internet connection, for both of those.
+- `PRIVACY.md`: the privacy policy that the stores ask for.
 
-The 3D rooms use three.js r128, loaded from cdnjs, so the first load needs an internet connection. Without it, or without WebGL, the game falls back to a simpler flat version. Detail is lowered automatically on slower devices. Sound is generated in the browser.
+The 3D rooms use three.js r128, loaded from cdnjs, so the first load in a browser needs an internet connection. The Steam, iPhone and iPad versions don't need one. Without it, or without WebGL, the game falls back to a simpler flat version. Detail is lowered automatically on slower devices. Sound is generated in the browser.
 
 Progress is saved in the browser's local storage.
 
