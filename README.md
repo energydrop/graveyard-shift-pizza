@@ -9,7 +9,7 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 - **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks around and scrolling zooms. On a touch screen the left thumb walks, the right thumb looks and two fingers zoom.
 - **Before work:** brush Jessica's teeth and put on her uniform, then walk her downstairs to the car.
 - **Her laptop:** walk up to it and click it to read Gravebook, before or after work. There is a new post every night.
-- **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. There are six channels: change them with the arrow buttons or the arrow keys. Press "Get up" when you have seen enough.
+- **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. There are six channels, all with sound: change them with the arrow buttons or the arrow keys. Press "Get up" when you have seen enough.
 - **Start of shift:** clock in on the machine in the kitchen. The code is 1 1 1 1.
 - **Talking:** pick what Jessica says with a click, a tap or the number keys. People remember it.
 - **Take the order:** listen to the order, then answer Yes! or What? You can ask What? twice.
@@ -24,7 +24,7 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 - **At the dumpster:** some nights Jessica is not alone back there. Stay out of the red light, use the crates for cover and do not run. If she is caught, you try that part again.
 - **After work:** drive home, eat, shower, put on her pajamas, then walk to the bed and click it to sleep.
 - **Prices:** a cheese pie starts at $12.99, toppings run $1.25 to $2.49, and drinks are $1.99 to $2.99. The pie goes up a dollar each time new toppings are added, and the chalkboard by the counter always shows the current menu.
-- **Pay the rent:** save the money you make. She is behind.
+- **Pay the rent:** save the money you make. She is behind, at $800 a month, and there is nothing to buy, so everything she earns goes toward it.
 
 The story runs ten chapters of five nights each. There are three endings. What Jessica says to people over the ten weeks changes who is there at the end and what happens to them.
 
