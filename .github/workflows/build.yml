@@ -10,7 +10,7 @@ permissions:
 jobs:
   ios:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Xcode version
@@ -19,19 +19,47 @@ jobs:
         run: xcodebuild -project ios/GraveyardShift.xcodeproj -scheme GraveyardShift -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
       - name: Build for the simulator
         run: xcodebuild -project ios/GraveyardShift.xcodeproj -scheme GraveyardShift -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
-      - name: Open it on a simulated iPhone and iPad
+      - name: Get the picture checker ready
+        timeout-minutes: 5
         run: |
-          mkdir -p shots; python3 -m venv /tmp/v; /tmp/v/bin/pip -q install pillow
-          for KIND in iPhone iPad; do
-            ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('$KIND')))")
-            xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
-            xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/GraveyardShift.app
-            xcrun simctl launch "$ID" com.graveyardshiftpizza.game
-            sleep 40; xcrun simctl io "$ID" screenshot "shots/$KIND.png"
-            xcrun simctl spawn "$ID" launchctl list | grep graveyardshift || (echo "The game is not running any more"; exit 1)
-            /tmp/v/bin/python tools/check_screen.py "shots/$KIND.png" || (echo "The screen is empty"; exit 1)
-            xcrun simctl shutdown "$ID"
-          done
+          mkdir -p shots; python3 -m venv /tmp/v
+          /tmp/v/bin/pip -q install --only-binary=:all: pillow
+      - name: Start a simulated iPhone
+        timeout-minutes: 15
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -3
+      - name: Open the game on the iPhone
+        timeout-minutes: 8
+        run: |
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/GraveyardShift.app
+          xcrun simctl launch "$ID" com.graveyardshiftpizza.game
+          sleep 45; xcrun simctl spawn "$ID" launchctl list | grep graveyardshift || (echo "The game is not running any more"; exit 1)
+      - name: Look at the iPhone screen
+        timeout-minutes: 5
+        run: |
+          xcrun simctl io "$ID" screenshot "shots/iPhone.png"
+          /tmp/v/bin/python tools/check_screen.py "shots/iPhone.png" || (echo "The screen is empty"; exit 1)
+          xcrun simctl shutdown "$ID"
+      - name: Start a simulated iPad
+        timeout-minutes: 15
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPad')))")
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b | tail -3
+      - name: Open the game on the iPad
+        timeout-minutes: 8
+        run: |
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/GraveyardShift.app
+          xcrun simctl launch "$ID" com.graveyardshiftpizza.game
+          sleep 45; xcrun simctl spawn "$ID" launchctl list | grep graveyardshift || (echo "The game is not running any more"; exit 1)
+      - name: Look at the iPad screen
+        timeout-minutes: 5
+        run: |
+          xcrun simctl io "$ID" screenshot "shots/iPad.png"
+          /tmp/v/bin/python tools/check_screen.py "shots/iPad.png" || (echo "The screen is empty"; exit 1)
+          xcrun simctl shutdown "$ID"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-simulator-pictures, path: shots }
