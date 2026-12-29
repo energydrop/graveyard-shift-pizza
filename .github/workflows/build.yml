@@ -1,0 +1,65 @@
+# Builds the store versions, to prove that they build. Run it by hand from the Actions page, or push a change to one of them.
+name: Store builds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, store-builds]
+    paths: ['ios/**', 'steam/**', 'tools/**', '.github/workflows/build.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Build for a real phone, without signing
+        run: xcodebuild -project ios/GraveyardShift.xcodeproj -scheme GraveyardShift -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Build for the simulator
+        run: xcodebuild -project ios/GraveyardShift.xcodeproj -scheme GraveyardShift -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
+      - name: Open it on a simulated iPhone and iPad
+        run: |
+          mkdir -p shots
+          for KIND in iPhone iPad; do
+            ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('$KIND')))")
+            xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
+            xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/GraveyardShift.app
+            xcrun simctl launch "$ID" com.graveyardshiftpizza.game
+            sleep 40; xcrun simctl io "$ID" screenshot "shots/$KIND.png"
+            xcrun simctl spawn "$ID" launchctl list | grep graveyardshift || (echo "The game is not running any more"; exit 1)
+            xcrun simctl shutdown "$ID"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: ios-simulator-pictures, path: shots }
+  steam:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, script: 'build:win', out: 'win-unpacked' }
+          - { os: macos-latest, script: 'build:mac', out: 'mac*' }
+          - { os: ubuntu-latest, script: 'build:linux', out: 'linux-unpacked' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+        working-directory: steam
+      - name: Build
+        run: npm run ${{ matrix.script }}
+        working-directory: steam
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Open it, save, and close it (Windows and Mac)
+        if: runner.os != 'Linux'
+        run: npx electron . --selftest
+        working-directory: steam
+      - name: Open it, save, and close it (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npx electron . --no-sandbox --selftest --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader
+        working-directory: steam
+      - uses: actions/upload-artifact@v4
+        with: { name: 'steam-${{ runner.os }}', path: 'steam/dist/${{ matrix.out }}', retention-days: 14 }

@@ -1,0 +1,14 @@
+{
+  "name": "graveyard-shift-pizza-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Builds the offline copy of the game used by the Steam and iOS versions",
+  "scripts": {
+    "bundle": "node bundle.mjs steam/app/index.html ios/GraveyardShift/Game/index.html"
+  },
+  "dependencies": {
+    "@fontsource/bungee": "6.0.1",
+    "@fontsource/special-elite": "6.0.0",
+    "three": "0.128.0"
+  }
+}
