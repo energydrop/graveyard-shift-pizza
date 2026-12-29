@@ -9,11 +9,11 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 - **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks around and scrolling zooms. On a touch screen the left thumb walks, the right thumb looks and two fingers zoom.
 - **Before work:** brush Jessica's teeth and put on her uniform, then walk her downstairs to the car.
 - **Her laptop:** walk up to it and click it to read Gravebook, before or after work. There is a new post every night.
-- **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. Press "Get up" when you have seen enough.
+- **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. There are six channels: change them with the arrow buttons or the arrow keys. Press "Get up" when you have seen enough.
 - **Start of shift:** clock in on the machine in the kitchen. The code is 1 1 1 1.
 - **Talking:** pick what Jessica says with a click, a tap or the number keys. People remember it.
 - **Take the order:** listen to the order, then answer Yes! or What? You can ask What? twice.
-- **Make the pizza:** pick a pan and hold down on the dough until it says ENOUGH. Drag the pizza to the oven, then to the cutting board, then into the box, and pull the lid down. It is cut into eight by itself. If the customer wants a different number, roll the cutter across it. For well done, turn the oven dial to bake it again. For raw, drag it past the oven into the box. An order can have up to two pizzas.
+- **Make the pizza:** pick a pan and hold down on the dough until it says ENOUGH. Grab the wooden board, drag it to the oven and let go. If they want it well done, press "Bake it longer" when the bell rings: the bar at the side shows how baked it is and what they asked for. Then drag it to the cutting board, then into the box, and pull the lid down. It is cut into eight by itself. If the customer wants a different number, roll the cutter across it. For well done, turn the oven dial to bake it again. For raw, drag it past the oven into the box. An order can have up to two pizzas.
 - **Pour the drinks:** drag a cup under a spout, hold PUSH, drag a lid onto it, then drag the cup into the carrier. An order can have up to four.
 - **Serve:** look for the exclamation point. Walk the order over to customers at a table. Click or tap customers waiting at the counter.
 - **Answer the phone** when it rings. You can talk back.
@@ -23,6 +23,7 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 - **Close up:** wipe, sweep, mop, take out the trash and restock before you clock out. Some nights are messier than others.
 - **At the dumpster:** some nights Jessica is not alone back there. Stay out of the red light, use the crates for cover and do not run. If she is caught, you try that part again.
 - **After work:** drive home, eat, shower, put on her pajamas, then walk to the bed and click it to sleep.
+- **Prices:** a cheese pie starts at $12.99, toppings run $1.25 to $2.49, and drinks are $1.99 to $2.99. The pie goes up a dollar each time new toppings are added, and the chalkboard by the counter always shows the current menu.
 - **Pay the rent:** save the money you make. She is behind.
 
 The story runs ten chapters of five nights each. There are three endings. What Jessica says to people over the ten weeks changes who is there at the end and what happens to them.
