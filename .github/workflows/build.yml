@@ -21,7 +21,9 @@ jobs:
         run: xcodebuild -project ios/GraveyardShift.xcodeproj -scheme GraveyardShift -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
       - name: Get the picture checker ready
         timeout-minutes: 5
-        run: mkdir -p shots; python3 -m venv /tmp/v; /tmp/v/bin/pip -q install --only-binary :all: pillow
+        run: |
+          mkdir -p shots; python3 -m venv /tmp/v
+          /tmp/v/bin/pip -q install --only-binary=:all: pillow
       - name: Start a simulated iPhone
         timeout-minutes: 15
         run: |
