@@ -7,7 +7,7 @@ A third-person 3D story horror game that runs in the browser. You play Jessica, 
 Open `index.html` in a browser. No build step or server is needed. It is designed for computers and tablets, and also runs on phones.
 
 - **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks around and scrolling zooms. On a touch screen the left thumb walks, the right thumb looks and two fingers zoom.
-- **Before work:** brush Jessica's teeth and put on her uniform, then walk her downstairs to the car.
+- **Before work:** feed Miso the cat, brush Jessica's teeth and put on her uniform, then walk her downstairs to the car.
 - **Her laptop:** walk up to it and click it to read Gravebook, before or after work. There is a new post every night.
 - **Her neighbors:** outside, walk up to a door and press "Knock on 1A" (or Space, a tap, or A on a controller). You can ask for something, or just hear what they have to say. There is more to hear as the weeks go by, and you never have to.
 - **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. There are six channels, all with sound: change them with the arrow buttons or the arrow keys. Press "Get up" when you have seen enough.
