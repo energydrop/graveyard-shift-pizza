@@ -20,7 +20,7 @@ You'll get used to them. That's when it starts to go wrong.
 
 **Close up.** Wipe the tables, mop under table three, stock the freezer, take out the trash. Try not to do it alone.
 
-**Go home.** Feed yourself. Read what people are saying online. Watch some TV. Look out of the window, if you want to. He's usually by the car.
+**Go home.** Feed the cat. Feed yourself. Read what people are saying online. Watch some TV. Look out of the window, if you want to. He's usually by the car.
 
 - Fifty nights over ten chapters
 - More than 150 conversations and 50 phone calls in one playthrough
