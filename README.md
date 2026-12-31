@@ -8,13 +8,14 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 
 - **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks around and scrolling zooms. On a touch screen the left thumb walks, the right thumb looks and two fingers zoom.
 - **Before work:** feed Miso the cat, brush Jessica's teeth and put on her uniform, then walk her downstairs to the car.
-- **Her laptop:** walk up to it and click it to read Gravebook, before or after work. There is a new post every night.
+- **Her laptop:** walk up to it and click it to read Gravebook, before or after work. There is a new post every night, and an exclamation point over it when there is something to read.
+- **Miso:** walk up to him to pet him or talk to him (1 and 2 on the keyboard). It calms Jessica down.
 - **Her neighbors:** outside, walk up to a door and press "Knock on 1A" (or Space, a tap, or A on a controller). You can ask for something, or just hear what they have to say. There is more to hear as the weeks go by, and you never have to.
 - **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. There are six channels, all with sound: change them with the arrow buttons or the arrow keys. Press "Get up" when you have seen enough.
 - **Start of shift:** clock in on the machine in the kitchen. The code is 1 1 1 1.
 - **Talking:** pick what Jessica says with a click, a tap or the number keys. People remember it.
-- **Take the order:** listen to the order, then answer Yes! or What? You can ask What? twice.
-- **Make the pizza:** pick a pan and hold down on the dough until it says ENOUGH. Grab the wooden board, drag it to the oven and let go. If they want it well done, press "Bake it longer" when the bell rings: the bar at the side shows how baked it is and what they asked for. Then drag it to the cutting board, then into the box, and pull the lid down. It is cut into eight by itself. If the customer wants a different number, roll the cutter across it. For well done, turn the oven dial to bake it again. For raw, drag it past the oven into the box. An order can have up to two pizzas.
+- **Take the order:** listen to the order, then answer Sure or What? You can ask What? twice.
+- **Make the pizza:** pick a pan and hold down on the dough until it says ENOUGH. Grab the wooden board, drag it right to the oven and let go. Changed your mind? Let go before the oven, or drag it back to the left, and it goes back on the table. If they want it well done, press "Bake it longer" when the bell rings: the bar at the side shows how baked it is and what they asked for. Then drag it to the cutting board, then into the box, and pull the lid down. It is cut into eight by itself. If the customer wants a different number, roll the cutter across it. For well done, turn the oven dial to bake it again. For raw, drag it past the oven into the box. An order can have up to two pizzas.
 - **Pour the drinks:** drag a cup under a spout, hold PUSH, drag a lid onto it, then drag the cup into the carrier. An order can have up to four.
 - **Serve:** look for the exclamation point. Walk the order over to customers at a table. Click or tap customers waiting at the counter.
 - **Answer the phone** when it rings. You can talk back.
