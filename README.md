@@ -24,7 +24,7 @@ Open `index.html` in a browser. No build step or server is needed. It is designe
 - **Dread:** scary things raise it, and it is slow to go away. The higher it is, the more her hands shake.
 - **Close up:** wipe, sweep, mop, take out the trash and restock before you clock out. Some nights are messier than others.
 - **At the dumpster:** some nights Jessica is not alone back there. Stay out of the red light, use the crates for cover and do not run. If she is caught, you try that part again.
-- **After work:** drive home, give Miso her wet food, eat, wash Miso's dishes, shower, put on her pajamas, then walk to the bed and click it to sleep.
+- **After work:** drive home, give Miso his wet food, eat, wash Miso's dishes, shower, put on her pajamas, then walk to the bed and click it to sleep.
 - **Prices:** a cheese pie starts at $12.99, toppings run $1.25 to $2.49, and drinks are $1.99 to $2.99. The pie goes up a dollar each time new toppings are added, and the chalkboard by the counter always shows the current menu.
 - **Pay the rent:** save the money you make. She is behind, at $800 a month, and there is nothing to buy, so everything she earns goes toward it.
 
