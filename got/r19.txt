@@ -1,0 +1,89 @@
+    0.0  9:45 PM room arrive  fear 0 $378.42
+   12.6  9:45 PM home home  fear 0 $378.42
+   15.3  9:45 PM home arrive  fear 0 $378.42
+   21.3  9:45 PM home home  fear 0 $378.42
+   23.2  9:45 PM home arrive  fear 0 $378.42
+   30.0  9:52 PM home home  fear 0 $378.42
+   30.0  Miso: talk
+   38.0  9:52 PM home arrive  fear 3 $378.42
+   46.0  10:00 PM home home  fear 9 $378.42
+   47.7  10:00 PM home arrive  fear 12 $378.42
+   52.1  10:15 PM home home  fear 12 $378.42
+   55.8  reads the laptop
+   81.4  10:15 PM home arrive  fear 21 $378.42
+   87.0  10:20 PM yard home  fear 21 $378.42
+   93.7  10:20 PM yard arrive  fear 21 $378.42
+  133.0  11:00 PM room idle  fear 24 $378.42
+  141.2  11:00 PM room enter customer 1 of 7 fear 24 $378.42
+  142.0  reads the news
+  151.6  11:00 PM room talk customer 1 of 7 fear 27 $378.42
+  211.4  11:00 PM room order  fear 37 $378.42
+  214.3  11:00 PM room pay  fear 36 $399.40
+  217.6  11:00 PM room cook customer 1 of 7 fear 36 $399.40
+  265.3  11:00 PM room deliver  fear 31 $395.70
+  271.6  11:00 PM room react  fear 34 $398.70
+  276.1  12:09 AM room enter customer 2 of 7 fear 34 $398.70
+  279.4  12:09 AM room order  fear 34 $398.70
+  282.4  12:09 AM room pay  fear 34 $434.67
+  285.7  12:09 AM room cook customer 2 of 7 fear 34 $434.67
+  368.6  12:09 AM room deliver  fear 49 $427.17
+  375.5  12:09 AM room react  fear 57 $435.17
+  379.7  1:17 AM room enter customer 3 of 7 fear 57 $435.17
+  383.0  1:17 AM room order  fear 61 $435.17
+  385.6  1:17 AM room pay  fear 61 $454.48
+  388.9  1:17 AM room cook customer 3 of 7 fear 61 $454.48
+  420.0  1:17 AM room deliver  fear 73 $452.28
+  423.5  1:17 AM room react  fear 71 $452.28
+  427.7  2:26 AM room enter customer 4 of 7 fear 73 $452.28
+  431.0  2:26 AM room talk customer 4 of 7 fear 73 $452.28
+  446.4  2:26 AM room order  fear 82 $452.28
+  452.0  2:26 AM room pay  fear 83 $469.26
+  454.7  2:26 AM room cook customer 4 of 7 fear 83 $469.26
+  493.0  2:26 AM room deliver  fear 85 $466.16
+  498.7  2:26 AM room react  fear 85 $469.16
+  502.9  3:34 AM room enter customer 5 of 7 fear 85 $469.16
+  506.2  3:34 AM room talk customer 5 of 7 fear 89 $469.16
+  524.4  3:34 AM room order  fear 92 $469.16
+  528.0  3:34 AM room pay  fear 92 $488.47
+  531.3  3:34 AM room cook customer 5 of 7 fear 92 $488.47
+  577.6  3:34 AM room deliver  fear 94 $484.77
+  580.3  3:34 AM room react  fear 88 $484.77
+  584.5  4:43 AM room enter customer 6 of 7 fear 88 $484.77
+  591.7  4:43 AM room order  fear 90 $484.77
+  593.9  4:43 AM room pay  fear 90 $504.08
+  597.2  4:43 AM room cook customer 6 of 7 fear 90 $504.08
+  614.0  opens the back door
+  643.7  4:43 AM room deliver  fear 84 $502.48
+  647.2  4:43 AM room react  fear 79 $502.48
+  651.4  5:51 AM room enter customer 7 of 7 fear 79 $502.48
+  654.7  5:51 AM room order  fear 80 $502.48
+  658.5  5:51 AM room pay  fear 81 $517.47
+  661.8  5:51 AM room cook customer 7 of 7 fear 81 $517.47
+  686.6  5:51 AM room deliver  fear 80 $516.47
+  689.2  5:51 AM room react  fear 80 $517.47
+  693.4  7:00 AM room close  fear 80 $517.47
+  949.4  7:00 AM alley leave  fear 91 $517.47
+  985.9  7:20 AM yard arrive  fear 92 $517.47
+  991.9  7:20 AM yard home  fear 92 $517.47
+  998.6  7:20 AM yard arrive  fear 92 $517.47
+ 1002.2  7:30 AM home home  fear 92 $517.47
+ 1006.5  7:30 AM home arrive  fear 92 $517.47
+ 1012.5  7:30 AM home home  fear 92 $517.47
+ 1014.4  7:30 AM home arrive  fear 92 $517.47
+ 1020.8  7:34 AM home home  fear 92 $517.47
+ 1020.8  Miso: pet
+ 1026.9  Miso: talk
+ 1034.8  7:34 AM home arrive  fear 72 $517.47
+ 1050.4  7:42 AM home home  fear 72 $517.47
+ 1052.1  7:42 AM home arrive  fear 72 $517.47
+ 1053.7  7:42 AM home home  fear 72 $517.47
+ 1055.6  7:42 AM home arrive  fear 72 $517.47
+ 1063.6  7:47 AM home home  fear 72 $517.47
+ 1065.9  7:47 AM home arrive  fear 74 $517.47
+ 1075.5  7:55 AM home home  fear 77 $517.47
+ 1077.4  7:55 AM home arrive  fear 81 $517.47
+ 1082.6  8:00 AM home home  fear 82 $517.47
+ 1086.3  reads the laptop
+ 1113.8  8:04 AM home arrive  fear 84 $517.47
+ 1133.4  9:45 PM menu idle  fear 87 $517.47
+day 19 render next play 19.0 min real 473 s frames 1427 fell back 0 talked 7 [] errs []
