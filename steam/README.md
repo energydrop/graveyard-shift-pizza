@@ -32,7 +32,7 @@ The Mac version has to be signed and notarized with an Apple Developer account b
 
 1. Sign up at [Steamworks](https://partner.steamgames.com/steamdirect) with your own name and bank details, and pay the $100 fee for the game.
 2. Steam gives the game a number, called an App ID. Put it in `steam/steam.json` in place of `0`, and build again.
-3. Fill in the store page. The words are in `store/store_page.md` and the pictures are in `store/`.
+3. Fill in the store page. The words are in `store/store_page.md` and the pictures and the trailer are in `store/launch/`.
 4. Under **Installation > General**, set the launch options: `Graveyard Shift Pizza.exe`, `Graveyard Shift Pizza.app` and `graveyard-shift-pizza`.
 5. Upload the three folders with [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading).
 6. Add the achievements and the cloud saves below, then press **Publish**.
@@ -62,7 +62,7 @@ Add these under **Stats & Achievements**. The API name has to match exactly.
 | `END_OPEN` | Open | See the third ending. (hidden) |
 | `ENDS` | Any day of the week | See all three endings. (hidden) |
 
-Each one needs a 256 x 256 icon and a gray version of it. Those are not made yet.
+The icons are in `store/launch/achievements`: `NIGHT1.png` is the color one and `NIGHT1_gray.png` is the gray one, and so on.
 
 ## Cloud saves
 
