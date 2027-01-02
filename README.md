@@ -7,10 +7,12 @@ A third-person 3D story horror game that runs in the browser. You play Jessica, 
 Open `index.html` in a browser. No build step or server is needed. It is designed for computers and tablets, and also runs on phones.
 
 - **Moving around:** W A S D or the arrow keys walk, Shift hurries, dragging looks around and scrolling zooms. On a touch screen the left thumb walks, the right thumb looks and two fingers zoom.
+- **The first night** starts at the shop. From the second night on you also see her at home before and after work.
 - **Before work:** feed Miso the cat, brush Jessica's teeth and put on her uniform, then walk her downstairs to the car.
 - **Her laptop:** walk up to it and click it to read Gravebook, before or after work. There is a new post every night, and an exclamation point over it when there is something to read.
 - **Miso:** walk up to him to pet him or talk to him (1 and 2 on the keyboard). It calms Jessica down.
 - **Her neighbors:** outside, walk up to a door and press "Knock on 1A" (or Space, a tap, or A on a controller). You can ask for something, or just hear what they have to say. There is more to hear as the weeks go by, and you never have to.
+- **Across the road:** the gas station and the donut shop are open all night. Use the crosswalk, walk in, buy something to eat and talk to whoever is there. Eating calms her down. The motel office is open too. Look through the windows of the other stores on the street.
 - **Her television:** walk up to it and press "Sit down and watch TV" (or Space) whenever you like. There are six channels, all with sound: change them with the arrow buttons or the arrow keys. Press "Get up" when you have seen enough.
 - **Start of shift:** clock in on the machine in the kitchen. The code is 1 1 1 1.
 - **Talking:** pick what Jessica says with a click, a tap or the number keys. People remember it.
@@ -40,7 +42,7 @@ Plug in an Xbox or PlayStation style controller and press A. The left stick walk
 
 ## Saving
 
-The game saves after every customer. "Continue" goes back to the customer you were on, and so does "Try again" after a bad night. After an ending you can go back to the last choice and give a different answer.
+The game saves after every customer. "Continue" goes back to the customer you were on, and so does "Try again with this customer" after a bad night. After an ending you can go back to the last choice and give a different answer.
 
 ## Files
 
@@ -50,7 +52,7 @@ The game saves after every customer. "Continue" goes back to the customer you we
 - `tools/`: makes the copy of the game that works without an internet connection, for both of those.
 - `PRIVACY.md`: the privacy policy that the stores ask for.
 
-The 3D rooms use three.js r128, loaded from cdnjs, so the first load in a browser needs an internet connection. The Steam, iPhone and iPad versions don't need one. Without it, or without WebGL, the game falls back to a simpler flat version. Detail is lowered automatically on slower devices. Sound is generated in the browser.
+The people, the cat, the furniture and the food were modeled in Blender, and the shapes are stored inside `index.html`. The 3D rooms use three.js r128, loaded from cdnjs, so the first load in a browser needs an internet connection. The Steam, iPhone and iPad versions don't need one. Without it, or without WebGL, the game falls back to a simpler flat version. Detail is lowered automatically on slower devices. Sound is generated in the browser.
 
 Progress is saved in the browser's local storage.
 
