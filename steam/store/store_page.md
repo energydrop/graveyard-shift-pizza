@@ -8,19 +8,19 @@ You needed a job. Graveyard Pizza needed somebody for nights. Make the pizza, ta
 
 Jessica is behind on her rent. There's a flyer on the lamppost: HELP WANTED, NIGHTS, NO EXPERIENCE NEEDED.
 
-The pay is fine. The rules are easy. One of the customers doesn't blink, and one of them drips on the floor, and there's a very tall man who comes to the back door every night and tries the handle.
+The pay is fine. The rules are easy. One of the customers doesn't blink, and one of them drips on the floor, and there's a very tall man who folds himself in half to fit through the door.
 
 You'll get used to them. That's when it starts to go wrong.
 
 **Work the counter.** Take the order, build the pizza by hand, bake it, cut it, pour the drinks, ring it up. People notice if you get it wrong. So does everything else.
 
-**Talk to people.** Every customer has something going on. A retired bus driver who eats alone. A kid with a missing-person flyer. A woman who can't remember coming in last night. What you say to them sticks, and nobody says the same thing twice.
+**Talk to people.** Every customer has something going on. A retired bus driver who eats alone. A kid with a missing-person flyer. A woman who wants you to smile. What you say to them sticks.
 
 **Answer the phone.** It rings at the same time most nights. It's usually a girl who says that she works there.
 
-**Close up.** Wipe the tables, mop under table three, stock the freezer, take out the trash. Try not to do it alone.
+**Close up.** Wipe the tables, sweep, mop, take out the trash. Try not to do it alone.
 
-**Go home.** Feed the cat. Feed yourself. Read what people are saying online. Watch some TV. Look out of the window, if you want to. He's usually by the car.
+**Go home.** Feed the cat. Feed yourself. Read what people are saying online. Walk to the gas station at two in the morning. Look out of the window, if you want to. He's usually by the car.
 
 - Fifty nights over ten chapters
 - More than 150 conversations and 50 phone calls in one playthrough
@@ -55,21 +55,24 @@ The game has jump scares, frightening faces, loud sudden sounds and flashing lig
 
 Steam asks whether AI was used to make anything that players see or hear. It was, so this has to be answered yes. Suggested wording:
 
-> The game's code, story, dialogue, 3D characters, drawings and sounds were made with the help of an AI system (Claude), directed, chosen and tested by the developer. The game does not use AI while it is running.
+> The game's code, story, dialogue, 3D characters, drawings, music and sounds were made with the help of an AI system (Claude), directed, chosen and tested by the developer. The game does not use AI while it is running.
 
-## Pictures
+## Pictures and trailer
 
-| Steam asks for | File |
+Everything to upload is in `launch/`. The older pictures beside it show the game before its new look: don't use them.
+
+| Steam asks for | File in `launch/` |
 | --- | --- |
 | Header capsule, 920 x 430 | `header_capsule_920x430.png` |
 | Small capsule, 462 x 174 | `small_capsule_462x174.png` |
 | Main capsule, 1232 x 706 | `main_capsule_1232x706.png` |
 | Vertical capsule, 748 x 896 | `vertical_capsule_748x896.png` |
+| Page background, 1438 x 810 | `page_background_1438x810.png` |
 | Library capsule, 600 x 900 | `library_capsule_600x900.png` |
-| Library header, 920 x 430 | `library_header_920x430.png` |
+| Library header, 920 x 430 | `header_capsule_920x430.png`, the same one |
 | Library hero, 3840 x 1240 | `library_hero_3840x1240.png` |
 | Library logo, 1280 x 720 | `library_logo_1280x720.png` |
 | Community icon, 184 x 184 | `community_icon_184x184.jpg` |
-| Screenshots, 1920 x 1080 | `screenshots/` (8) |
-
-A trailer isn't made yet. Steam doesn't require one, but most people look at it first.
+| Screenshots, 1920 x 1080 | `screenshots/` (10, in the order to upload them) |
+| Trailer, 1920 x 1080 | `trailer/graveyard_shift_pizza_trailer.mp4` |
+| Achievement icons, 256 x 256 | `achievements/`, one in color and one in gray for each API name |

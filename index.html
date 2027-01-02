@@ -589,7 +589,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @keyframes jArm{0%,100%{transform:translateY(2.5px)}13%{transform:translateY(-2px)}32%,68%{transform:translateY(0)}87%{transform:translateY(-2px)}}
 @keyframes jToss{0%,100%{transform:translateY(2.5px)}13%{transform:translateY(-2px);animation-timing-function:cubic-bezier(.2,.6,.5,1)}50%{transform:translateY(-15px);animation-timing-function:cubic-bezier(.5,0,.8,.4)}87%{transform:translateY(-2px)}}
 @keyframes jSpin{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
-#dining.is3d.fp .bubble{max-width:min(560px,92%)}
+#dining.is3d.fp .bubble{max-width:min(560px,92%)}#dining.is3d.fp .bubble.sd{max-width:min(440px,38vw)}#dining.is3d.fp .bubble.sd::before{left:-9px;top:20px;margin:0;border:9px solid transparent;border-left:0;border-right-color:#e9e0cb}#dining.is3d.fp .bubble.sd.creep::before{border-right-color:#d9d2c4}
 #dining.is3d.fp .bubble::before{top:-9px;bottom:auto;border:9px solid transparent;border-top:0;border-bottom-color:var(--bone)}
 #payView{position:absolute;inset:0;z-index:8;display:none;background:#0c0807}
 #payView.on{display:block;animation:shotin .3s both}
@@ -9662,6 +9662,7 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
   pl(26,12,Lm(0xffffff,{map:asph}),AX+4,-.01,AZ+9,0,-Math.PI/2); pl(18,2.6,new T.MeshPhongMaterial({transparent:true,alphaTest:.3,side:T.DoubleSide,map:rep(ctex(64,64,g=>{ g.clearRect(0,0,64,64); g.strokeStyle='#5a6068'; g.lineWidth=3; for(let i=-1;i<3;i++){ g.beginPath(); g.moveTo(i*32,0); g.lineTo(i*32+64,64); g.moveTo(i*32+64,0); g.lineTo(i*32,64); g.stroke() } }),30,4.4)}),AX+4,1.3,AZ+6.9); for(let i=0;i<8;i++) cyl(.05,2.7,Lm(0x3a3f44),AX-4.8+i*2.5,1.35,AZ+6.9);
   view('room'); jess.userData.setApron(true); hkA.visible=false; tcDraw();
   setTimeout(()=>api.front(),900);
+  const chV=new T.Vector3(); let chK=0, chC=null; const chinY=s=>{ const h=s.userData.j&&s.userData.j.head; if(!h||fpK<.3) return 0; h.getWorldPosition(chV); const y=P(chV.x,chV.y,chV.z)[1]+17; chK=chC!==s?y:chK+(y-chK)*.06; chC=s; return Math.min(chK,H*.62) };
   let ovF=0, ovs=.5, qT=0, qN=0, qL=0; const still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function quality(l){ qL=l; rd.setPixelRatio(Math.min(window.devicePixelRatio||1,l>1?.8:l?1:2)); const sh=l<2; if(rd.shadowMap.enabled!==sh){ rd.shadowMap.enabled=sh; sun.castShadow=sh; scn.traverse(o=>{ if(o.material) o.material.needsUpdate=true }) } W=0 }
   function loop(now){ requestAnimationFrame(loop); const raw=now-last, dt=Math.min(80,raw||16); last=now;
@@ -9671,7 +9672,7 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
         sp=Math.hypot(u.vx,u.vz); if(sp>.15) u.ty=Math.atan2(u.vx,u.vz); if(c.kind==='tall') foldSet(u,(u.fk||0)+((wk.to==='door'&&s.position.z<-6.5?1:0)-(u.fk||0))*Math.min(1,dt*.0045));
         if(c.invis&&wk.t-(wk.lp||0)>330){ wk.lp=wk.t; wk.n=(wk.n||0)+1; const a=Math.atan2(u.vx,u.vz); mark(c,printTex,.14,.3,s.position.x+(wk.n%2?.12:-.12)*Math.cos(a),.012,s.position.z,a+Math.PI) }
         if(arr){ u.walk=null; u.vx=u.vz=0; if(typeof wk.to==='number') u.sit=true; if(wk.to==='door'){ if(c.mad){ tone(64,.2,'square',.2); tone(92,.1,'triangle',.16); hiss(.12,900,.12) } kill(c) } if(wk.cb) wk.cb(); if(!c.spr) return } }
-      else { if(u.sit&&!c.apar) diner(c,dt,now); u.ty=u.sit||c.apar?(c.apar?u.ty:TVT[c.seat]&&c.tvK?TVT[c.seat].a*c.tvK:0):c===S.cust?Math.atan2(jess.position.x-s.position.x,Math.max(.4,jess.position.z-s.position.z))*.7:0; if(c.shaken&&!u.sit) s.position.x=COUNTER[0]+(Math.random()-.5)*.02; if(c.kind==='tall'&&!u.sit&&c===S.cust){ const on=['talk','order','deliver','react'].includes(S.phase), q=Math.min(1,dt*.0036); foldSet(u,(u.fk||0)+((on?.7:0)-(u.fk||0))*q); s.position.z+=((on?COUNTER[1]-.42:COUNTER[1])-s.position.z)*q } }
+      else { if(u.sit&&!c.apar) diner(c,dt,now); u.ty=u.sit||c.apar?(c.apar?u.ty:TVT[c.seat]&&c.tvK?TVT[c.seat].a*c.tvK:0):c===S.cust?(fpK>.3?Math.atan2(FP[0]-s.position.x,Math.max(.4,FP[2]-s.position.z)):Math.atan2(jess.position.x-s.position.x,Math.max(.4,jess.position.z-s.position.z))*.7):0; if(c.shaken&&!u.sit) s.position.x=COUNTER[0]+(Math.random()-.5)*.02; if(c.kind==='tall'&&!u.sit&&c===S.cust){ const on=['talk','order','deliver','react'].includes(S.phase), q=Math.min(1,dt*.0036); foldSet(u,(u.fk||0)+((on?.7:0)-(u.fk||0))*q); s.position.z+=((on?COUNTER[1]-.42:COUNTER[1])-s.position.z)*q } }
       s.position.y+=((c.ghost&&!u.sit?.1+Math.sin(now*.003)*.05:0)-s.position.y)*Math.min(1,dt*.012); if(c===S.cust&&api.talkT>now) u.talkT=api.talkT; pose(s,dt,now,sp,{move:!!wk}); if(u.kid){ u.kid.userData.yaw=u.kid.userData.ty=0; pose(u.kid,dt,now,sp*1.25,{move:!!wk}) }
       if(c.trash){ const tr=c.trash; if(!c.spr){ scn.remove(tr.g); c.trash=null }
         else if(!tr.toss){ tr.g.position.set(s.position.x+Math.sin(u.yaw)*.34,1.0,s.position.z+Math.cos(u.yaw)*.34); if(!tr.held){ tr.held=1; const sd=(k,v)=>()=>v.set(Math.cos(u.yaw)*k,0,-Math.sin(u.yaw)*k).add(tr.g.position); take3(u,'L',sd(.12,va2)); take3(u,'R',sd(-.12,vb2)) } }
@@ -9724,7 +9725,7 @@ const R3=(()=>{ const T=window.THREE, host=document.querySelector('.scene'), api
     const cu=S.cust; if(cu&&cu.spr&&cu.seat==null) place($('cust'),cu.spr);
     S.seats.forEach((st,i)=>{ if(st.c&&st.c.spr) place($('sit'+i),st.c.spr) });
     const b=$('bubble'); if(cu&&cu.spr&&b.classList.contains('on')){ b.style.opacity=S.phase==='cook'&&fpK<.5&&(v2.set(cu.spr.position.x,1.6,cu.spr.position.z).project(cam),v2.z>1||Math.abs(v2.x)>.98)?0:''; const s=cu.spr, hd=u=>u.sit?1.35:Math.min(u.h,2.1), p=P(s.position.x,Math.max(0,s.position.y)+hd(s.userData)+.14,s.position.z), bw=b.offsetWidth/2+6, tp=54;
-      const e=fpK*fpK*(3-2*fpK), bx=p[0]+(W/2-p[0])*e, by=Math.max(b.offsetHeight+tp,Math.min(H-150,p[1])); b.style.left=Math.max(bw,Math.min(W-bw,bx))+'px'; b.style.top=(by+(Math.min(H-(document.getElementById('talk').classList.contains('on')?document.getElementById('talk').offsetHeight+44:H<520?96:140),Math.max(H*.515,tp)+b.offsetHeight)-by)*e)+'px' } }
+      const e=fpK*fpK*(3-2*fpK), bx=p[0]+(W/2-p[0])*e, by=Math.max(b.offsetHeight+tp,Math.min(H-150,p[1])); b.style.left=Math.max(bw,Math.min(W-bw,bx))+'px'; b.style.top=(by+(Math.min(H-(document.getElementById('talk').classList.contains('on')?document.getElementById('talk').offsetHeight+44:H<520?96:140),Math.max(H*.515,tp,chinY(s))+b.offsetHeight)-by)*e)+'px'; { const tk=document.getElementById('talk'), lim=H-(tk.classList.contains('on')?tk.offsetHeight+44:H<520?96:140), sd=e>.6&&W>H*1.5&&chinY(s)+b.offsetHeight>lim+10; if(b.classList.contains('sd')!==sd) b.classList.toggle('sd',sd); if(sd){ b.style.left=Math.min(W-b.offsetWidth/2-8,W/2+Math.max(62,W*.075)+b.offsetWidth/2)+'px'; b.style.top=Math.min(lim,Math.max(70,H*.16)+b.offsetHeight)+'px' } } } }
   requestAnimationFrame(loop);
   return api; })();
 
